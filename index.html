@@ -281,335 +281,6 @@ nav.cats{padding:8px 0 10px}.cat-pill{background:rgba(255,255,255,.07);border-co
  .search input{font-size:13.5px}
  .head-actions .btn{width:36px;height:36px;min-width:36px}
 }
-
-
-/* =========================================================
-   LUXE & TECH — visual refresh only
-   Keeps the existing HTML, IDs, event handlers and JavaScript
-   behaviour intact. This layer changes presentation/layout only.
-   ========================================================= */
-:root{
-  --bg:#f5f6fa;
-  --card:#ffffff;
-  --ink:#10182b;
-  --text:#10182b;
-  --muted:#68738a;
-  --line:#e6e9f0;
-  --gold:#c99b35;
-  --gold2:#f0cc75;
-  --blue:#263f78;
-  --cyan:#45bfd0;
-  --violet:#7161b5;
-  --radius:20px;
-  --shadow:0 12px 34px rgba(16,24,43,.08);
-}
-html{scroll-padding-top:120px}
-body{
-  background:#f5f6fa;
-  color:#172033;
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  letter-spacing:-.012em;
-}
-.wrap{max-width:1320px;padding-left:22px;padding-right:22px}
-.announce{
-  background:#10182b;
-  color:#e9edf5;
-  padding:9px 14px;
-  font-size:12px;
-  letter-spacing:.035em;
-}
-.announce b{color:#f0cc75}
-header{
-  background:rgba(12,19,35,.97);
-  border-bottom:1px solid rgba(240,204,117,.22);
-  box-shadow:0 8px 28px rgba(7,13,29,.18);
-}
-.head{padding:13px 0;gap:18px}
-.logo-mark{
-  width:46px;height:46px;border-radius:14px;
-  background:linear-gradient(145deg,#202d49,#0d1426);
-  border:1px solid rgba(240,204,117,.7);
-  color:#f4d58b;
-  box-shadow:0 5px 18px rgba(201,155,53,.15);
-}
-.logo-name{font-size:20px;letter-spacing:.055em}
-.logo-name span{color:#e0b75d}
-.logo-sub{color:#aeb9d0;font-size:9px;letter-spacing:.2em}
-.deliver-btn{border-radius:13px;padding:9px 11px}
-.search{
-  background:#fff;
-  border:1px solid #e3e7ef;
-  box-shadow:none;
-  padding:6px 8px;
-  min-height:44px;
-}
-.search:focus-within{border-color:#c99b35;box-shadow:0 0 0 3px rgba(201,155,53,.13)}
-.search select{background:#f2f4f8;border-radius:9px}
-.search input{color:#182238}
-header .btn{
-  background:rgba(255,255,255,.075);
-  border:1px solid rgba(255,255,255,.16);
-  color:#f6f7fb;
-  border-radius:12px;
-}
-header .btn:hover{background:rgba(255,255,255,.14);box-shadow:none}
-header .btn.primary{
-  background:linear-gradient(135deg,#d9b45e,#bd8e2f);
-  color:#151a26;border:0;
-}
-nav.cats{gap:7px;padding:9px 0 13px}
-.cat-pill{
-  background:rgba(255,255,255,.055);
-  border:1px solid rgba(255,255,255,.13);
-  color:#dce3f1;
-  border-radius:10px;
-  padding:8px 12px;
-  font-size:12px;
-  transition:background .18s,border-color .18s;
-}
-.cat-pill:hover{background:rgba(255,255,255,.13)}
-.cat-pill.active{
-  background:#d7b15c;color:#171b25;border-color:#d7b15c;
-}
-.hero{
-  background:
-    radial-gradient(ellipse at 82% 5%,rgba(215,177,92,.23),transparent 36%),
-    radial-gradient(ellipse at 8% 95%,rgba(61,143,166,.22),transparent 40%),
-    linear-gradient(118deg,#10182b 0%,#172642 55%,#242747 100%);
-  border-bottom:1px solid rgba(201,155,53,.25);
-}
-.hero-inner{padding:58px 0 54px;gap:48px;grid-template-columns:1.2fr .8fr}
-.eyebrow{
-  background:rgba(255,255,255,.07);
-  border:1px solid rgba(240,204,117,.34);
-  color:#f2d48d;
-  font-size:10px;letter-spacing:.14em;
-}
-h1{
-  font-family:Georgia,"Times New Roman",serif;
-  font-size:clamp(38px,5.1vw,64px);
-  letter-spacing:-.035em;
-  line-height:1.02;
-  max-width:760px;
-}
-.hero p{font-size:16px;line-height:1.75;color:#d4dbea;max-width:680px}
-.hero-cta{gap:12px;margin-top:27px}
-.hero-cta .btn,.hero-card .btn{border-radius:12px;padding:12px 18px}
-.btn{
-  border-radius:12px;
-  padding:10px 15px;
-  font-weight:750;
-  transition:transform .18s,box-shadow .18s,background .18s;
-}
-.btn:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(16,24,43,.12)}
-.btn.primary{background:#263f78;border-color:#263f78}
-.btn.gold{background:linear-gradient(135deg,#e2c174,#c99b35);border-color:#c99b35;color:#171b25}
-.btn.dark{background:#121d34;border-color:#121d34}
-.hero-card{
-  border:1px solid rgba(255,255,255,.18);
-  border-radius:26px;
-  padding:27px;
-  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.055));
-  box-shadow:0 24px 60px rgba(0,0,0,.2);
-}
-.hero-card h3{font-size:20px}
-.hero-card ul{line-height:1.9}
-.pay-strip{gap:9px;margin-top:23px}
-.pay-chip{border-radius:10px;padding:8px 11px;background:rgba(255,255,255,.075)}
-main{
-  background:
-    radial-gradient(ellipse at 100% 0%,rgba(222,228,241,.42),transparent 35%),
-    #f5f6fa;
-  color:#172033;
-}
-section.block{padding:42px 0 8px}
-.section-head{margin-bottom:20px;align-items:center}
-.section-head h2{font-size:25px;font-weight:850;letter-spacing:-.035em;color:#172033}
-.section-head p{color:#778197;font-size:13.5px}
-.cat-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:13px}
-.cat-card{
-  border:1px solid #e7eaf1;border-radius:17px;padding:18px;
-  background:#fff;color:#172033;
-  box-shadow:0 4px 15px rgba(16,24,43,.035);
-  transition:transform .2s,border-color .2s,box-shadow .2s;
-}
-.cat-card:hover{transform:translateY(-4px);border-color:#d8c18b;box-shadow:0 15px 30px rgba(16,24,43,.09)}
-.cat-icon{
-  display:grid;place-items:center;width:48px;height:48px;
-  border-radius:15px;background:#f5f1e7;font-size:25px;
-}
-.cat-card b{font-size:14px;margin-top:12px}
-.cat-card span{display:block;margin-top:4px;color:#7a8498}
-.toolbar{
-  border:1px solid #e5e8ef;border-radius:18px;padding:17px;
-  box-shadow:0 5px 20px rgba(16,24,43,.045);
-}
-.field label{color:#68738a;font-size:10.5px;letter-spacing:.08em}
-.field input,.field select,.field textarea{
-  border:1px solid #e1e5ed;border-radius:11px;padding:11px 12px;
-  color:#172033;background:#fff;
-}
-.field input:focus,.field select:focus,.field textarea:focus{
-  outline:0;border-color:#c99b35;box-shadow:0 0 0 3px rgba(201,155,53,.12)
-}
-.grid{grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:17px}
-.card{
-  border:1px solid #e7eaf0;border-radius:18px;background:#fff;
-  color:#172033;box-shadow:0 5px 18px rgba(16,24,43,.045);
-  transition:transform .2s,box-shadow .2s,border-color .2s;
-}
-.card:hover{transform:translateY(-5px);border-color:#d8c18b;box-shadow:0 18px 36px rgba(16,24,43,.12)}
-.card-img{aspect-ratio:1/1;background:linear-gradient(145deg,#f4f5f8,#e9edf4)}
-.card-body{padding:15px;gap:7px}
-.card-cat{color:#8b6a28;font-size:10px;letter-spacing:.1em}
-.card-title{font-size:14px;line-height:1.4;color:#182238}
-.card-meta,.card-desc{color:#778197}
-.price{color:#a83232;font-size:20px;letter-spacing:-.03em}
-.card-actions{gap:8px;padding-top:10px}
-.card-actions .btn{min-height:39px}
-.icon-btn{border-radius:11px}
-.tag{border-radius:8px}
-.deal-badge{border-radius:9px}
-.year-tag{border-radius:8px}
-.promo-band{gap:14px;margin-top:22px}
-.promo-tile{
-  border:1px solid rgba(255,255,255,.13);
-  background:linear-gradient(145deg,#17243e,#222b4b);
-  border-radius:17px;padding:19px;color:#fff;
-  box-shadow:0 9px 24px rgba(10,18,36,.12);
-  transition:transform .2s,box-shadow .2s;
-}
-.promo-tile:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(10,18,36,.18)}
-.promo-tile b{font-size:15px;margin-bottom:5px}
-.promo-tile span{color:#c6d0e4}
-.shop-grid{gap:17px}
-.shop-card{
-  border:1px solid #e5e8ef;border-radius:18px;background:#fff;
-  box-shadow:0 5px 18px rgba(16,24,43,.045);overflow:hidden;
-  transition:transform .2s,box-shadow .2s;
-}
-.shop-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(16,24,43,.1)}
-.shop-cover{height:116px}
-.shop-body{padding:18px;color:#172033}
-.shop-body p{color:#778197}
-.pill{padding:5px 9px}
-.trust{gap:15px}
-.trust div{
-  border:1px solid #e6e9f0;border-radius:17px;padding:20px;
-  background:#fff;box-shadow:0 4px 16px rgba(16,24,43,.035);
-  color:#172033;
-}
-.trust b{font-size:14px}
-.trust p{color:#778197;line-height:1.65}
-.how{
-  background:linear-gradient(120deg,#111b31,#1d2947);
-  border:1px solid rgba(201,155,53,.22);
-  border-radius:24px;padding:32px;margin:38px 0;
-  box-shadow:0 16px 38px rgba(16,24,43,.12);
-}
-.how h2{font-size:25px;letter-spacing:-.03em}
-.step{border-radius:16px;background:rgba(255,255,255,.055);padding:19px}
-.step b{color:#f0cc75}
-footer{background:#0d1527;border-top:1px solid rgba(201,155,53,.22);margin-top:54px}
-.foot{padding:48px 0}
-footer h4{font-size:14px;letter-spacing:.06em}
-footer p,footer li{color:#aeb9ce}
-footer button:hover{color:#f0cc75}
-.copy{color:#8e9ab2}
-.modal,.drawer{border:1px solid #e6e9f0}
-.modal{border-radius:24px}
-.modal-head,.drawer-head{padding:19px 22px}
-.modal-body,.drawer-body{padding:22px}
-.drawer-foot{background:#f7f8fb}
-.list-row,.address-card{border-radius:15px}
-.stats .stat{background:#f7f8fb;border-radius:15px}
-.bottom-nav{box-shadow:0 -8px 28px rgba(0,0,0,.16)}
-.toast{border:1px solid rgba(240,204,117,.35)}
-.chat-fab{
-  background:linear-gradient(135deg,#d8b35f,#bd8e2f);
-  color:#171b25;border:1px solid rgba(255,255,255,.4);
-  box-shadow:0 10px 28px rgba(16,24,43,.22);
-}
-.chat-panel{border-radius:22px;box-shadow:0 22px 60px rgba(0,0,0,.22)}
-.chat-head{background:#111b31}
-.chat-msg.user{background:#263f78}
-.setup{border-radius:14px}
-.empty{border-radius:20px;background:#fff}
-@media(max-width:820px){
-  .wrap{padding-left:14px;padding-right:14px}
-  .hero-inner{padding:35px 0 31px;gap:20px}
-  .hero-card{padding:20px}
-  section.block{padding:30px 0 5px}
-  .section-head h2{font-size:21px}
-  .grid{gap:11px}
-  .card{border-radius:15px}
-  .card-img{aspect-ratio:1/1}
-  .card-body{padding:11px}
-  .promo-band{gap:9px}
-  .promo-tile{padding:14px}
-  .bottom-nav{
-    background:rgba(13,21,39,.97);
-    border-top:1px solid rgba(240,204,117,.2);
-  }
-}
-@media(max-width:760px){
-  .wrap{padding-left:11px;padding-right:11px}
-  .announce{font-size:10px;padding:7px 8px}
-  .head{padding:8px 0 6px;gap:7px}
-  .logo-mark{width:33px;height:33px;flex-basis:33px;font-size:18px}
-  .logo-name{font-size:14px}
-  .search{min-height:36px;height:36px;padding:2px 8px}
-  .search input{font-size:12.5px}
-  nav.cats{padding:5px 0 9px}
-  .cat-pill{padding:6px 9px;font-size:11px;border-radius:8px}
-  .hero-inner{padding:27px 0 24px}
-  h1{font-size:31px;line-height:1.07}
-  .hero p{font-size:13.5px;line-height:1.6}
-  .hero-cta{margin-top:17px}
-  .hero-cta .btn{padding:10px 12px}
-  .pay-strip{margin-top:15px}
-  .pay-chip{font-size:10px;padding:6px 8px}
-  .hero-card{padding:16px;border-radius:17px}
-  .hero-card h3{font-size:16px}
-  .hero-card .btn{margin-top:8px}
-  .promo-band{margin-top:12px}
-  .promo-tile{padding:12px;border-radius:13px}
-  .promo-tile b{font-size:12px}
-  .promo-tile span{font-size:10.5px}
-  section.block{padding:25px 0 4px}
-  .section-head{margin-bottom:13px}
-  .section-head h2{font-size:19px}
-  .section-head p{font-size:11.5px}
-  .cat-grid{gap:8px}
-  .cat-card{padding:11px 8px;border-radius:13px}
-  .cat-icon{width:39px;height:39px;border-radius:12px;font-size:21px}
-  .cat-card b{font-size:11.5px;line-height:1.25}
-  .cat-card span{font-size:10px}
-  .toolbar{padding:12px;gap:8px;border-radius:14px}
-  .field label{font-size:9.5px}
-  .field input,.field select{padding:9px 8px;font-size:12px}
-  .price{font-size:17px}
-  .card-title{font-size:12.5px}
-  .card-meta,.card-desc{font-size:11px}
-  .card-actions .btn{font-size:10.5px;min-height:35px}
-  .trust{gap:9px}
-  .trust div{padding:14px;border-radius:14px}
-  .trust b{font-size:12px}
-  .trust p{font-size:11.5px}
-  .how{padding:21px 16px;margin:26px 0;border-radius:19px}
-  .how h2{font-size:20px}
-  .step{padding:14px}
-  footer{margin-top:34px}
-  .foot{padding:32px 0;gap:18px}
-  .copy{font-size:10.5px}
-}
-@media(max-width:380px){
-  .logo-name{font-size:12.5px}
-  .head-actions .btn{width:34px;height:34px;min-width:34px}
-  .grid{gap:8px}
-  .card-actions{gap:5px}
-}
-
 </style>
 </head>
 <body>
@@ -807,7 +478,7 @@ const LUXE_CONFIG = {
     appId: "1:931124391509:web:341bf4a131cf0a670d2edc",
     measurementId: "G-S71VFDR0TN"
   },
-  paystackPublicKey: "",
+  paystackPublicKey: "pk_test_87b8e4a275b35b9e2318f94539db4bebae47b5b4", // TEST key — replace with pk_live_ before real payments
   allowUsdPaystack: false,
   storageEnabled: false, // Firebase Storage not enabled yet: use image URLs. Set true only after enabling Storage + publishing storage.rules.
   whatsappNumber: "233504223156", // Ghana customers (default)
@@ -820,7 +491,8 @@ const LUXE_CONFIG = {
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile,
-  sendPasswordResetEmail, RecaptchaVerifier, signInWithPhoneNumber, PhoneAuthProvider, updatePhoneNumber }
+  sendPasswordResetEmail, sendEmailVerification, RecaptchaVerifier, signInWithPhoneNumber, linkWithPhoneNumber,
+  PhoneAuthProvider, updatePhoneNumber, reload }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, where, orderBy, serverTimestamp, writeBatch }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -968,6 +640,23 @@ function renderAccountAvatar(){
 }
 const isAdmin = () => state.profile?.role === "admin";
 const isSeller = () => state.profile?.role === "seller" || isAdmin();
+/* Worker / staff roles. Owner (admin) promotes workers in Dashboard -> Team.
+   Workers always use their OWN account — never share the owner password. */
+const ROLE_LABELS={admin:"👑 Owner / Admin",manager:"🧑‍💼 Manager",product_editor:"📦 Product Editor",order_manager:"🚚 Order Manager",support:"💬 Support (read-only)",seller:"🏬 Seller",customer:"Customer"};
+const roleLabel = r => ROLE_LABELS[r] || "Customer";
+const myRole = () => state.profile?.role || "customer";
+const isManager = () => myRole()==="manager" || isAdmin();
+const isProductEditor = () => myRole()==="product_editor";
+const isOrderManager = () => myRole()==="order_manager";
+const isSupport = () => myRole()==="support";
+const isStaff = () => isAdmin() || ["manager","product_editor","order_manager","support"].includes(myRole());
+const canApprove = () => isAdmin() || myRole()==="manager";              // approve shops + products
+const canManageShops = () => isAdmin() || myRole()==="manager";
+const canManageProducts = () => isAdmin() || myRole()==="manager" || isProductEditor();
+const canPublishProducts = () => isAdmin() || myRole()==="manager";      // editor/seller submissions stay pending
+const canViewAllOrders = () => isAdmin() || ["manager","order_manager","support"].includes(myRole());
+const canUpdateOrders = () => isAdmin() || ["manager","order_manager"].includes(myRole());
+const dashboardTitle = () => isAdmin()?"Admin Dashboard":isStaff()?"Staff Dashboard":isSeller()?"Seller Dashboard":"My Dashboard";
 
 function renderCounts(){
   const cartQty=state.cart.reduce((a,i)=>a+i.qty,0);
@@ -988,7 +677,7 @@ function setupBanner(){
     b.innerHTML = "<b>Store setup in progress.</b> This marketplace is being connected to its database. Products and shops will appear here once the admin adds them. <span class='muted'>(Admin: paste your Firebase web config into <code>LUXE_CONFIG</code> at the top of the script in this file — see README-SETUP.md.)</span>";
   } else if (!LUXE_CONFIG.paystackPublicKey) {
     b.className="setup show";
-    b.innerHTML = "<b>Online card/Mobile Money payment is being set up.</b> You can still order with payment on delivery or WhatsApp. <span class='muted'>(Admin: add your Paystack public key to <code>LUXE_CONFIG</code> to enable online payment.)</span>";
+    b.innerHTML = "<b>Online Mobile Money/card payment is being set up.</b> Once activated, MTN/Telecel/AirtelTigo will send a payment approval prompt/OTP to your phone (bank OTP/3-D Secure for cards). You can still order with payment on delivery or WhatsApp. <span class='muted'>(Admin: add your Paystack public key to <code>LUXE_CONFIG</code> to enable online payment.)</span>";
   } else { b.className="setup"; b.innerHTML=""; }
 }
 
@@ -1354,6 +1043,7 @@ function formatPhoneE164(input){
 }
 function validE164(v){return /^\+[1-9]\d{7,14}$/.test(v||"");}
 let phoneConfirmation=null, phoneVerifier=null, changePhoneVerificationId=null, changePhoneVerifier=null;
+let verifyPhoneConfirmation=null, verifyPhoneVerifier=null;
 
 async function ensureProfile(user){
   const refp=doc(db,"profiles",user.uid);
@@ -1369,6 +1059,7 @@ async function ensureProfile(user){
       backgroundColor:"", themeAccent:"", themeId:"",
       addresses:[], defaultAddressId:"",
       likedProductIds:guestLikes, cartItems:guestCart,
+      emailVerified:!!user.emailVerified, phoneVerified:!!user.phoneNumber,
       role:"customer", createdAt:serverTimestamp(), updatedAt:serverTimestamp()
     };
     await setDoc(refp,profile);
@@ -1376,6 +1067,10 @@ async function ensureProfile(user){
     return profile;
   }
   const profile=snap.data();
+  if(profile.emailVerified!==!!user.emailVerified || profile.phoneVerified!==!!user.phoneNumber){
+    profile.emailVerified=!!user.emailVerified; profile.phoneVerified=!!user.phoneNumber;
+    updateDoc(refp,{emailVerified:profile.emailVerified,phoneVerified:profile.phoneVerified,updatedAt:serverTimestamp()}).catch(()=>{});
+  }
   if(!pendingMerge){
     state.wishlist=profile.likedProductIds||[];
     state.cart=profile.cartItems||[];
@@ -1407,7 +1102,7 @@ if (configured) onAuthStateChanged(auth, async user=>{
   state.user=user; state.profile=null;
   if (user) { try{ state.profile=await ensureProfile(user); }catch(e){ console.error(e); } }
   $("accountLabel").textContent = user
-    ? (state.profile?.displayName || (state.profile?.role==="admin"?"Admin":state.profile?.role==="seller"?"Seller":"Profile"))
+    ? (state.profile?.displayName || (state.profile?.role&&state.profile.role!=="customer"?roleLabel(state.profile.role).replace(/^[^A-Za-z]+/,""):"Profile"))
     : "Sign in";
   renderCounts();
 });
@@ -1417,6 +1112,128 @@ function needConfig(){
     <p><b>Need help now?</b></p>${whatsappChoiceHtml()}`);
   return true;
 }
+
+/* ---------- Account verification (email link + mobile OTP) ---------- */
+const isVerifiedAccount = (user=state.user) => !!(user && (user.emailVerified || user.phoneNumber));
+function verificationStatusHtml(){
+  const u=state.user; if(!u)return "";
+  const emailRow = u.email
+    ? `<div class="list-row"><h4>✉️ Email ${u.emailVerified?'<span class="pill green">Verified</span>':'<span class="pill amber">Not verified</span>'}</h4>
+       <p>${esc(u.email)}${u.emailVerified?"":" — tap the verification link we emailed you (check spam too), then tap “I've Verified” below."}</p>
+       ${u.emailVerified?"":`<div class="row-actions"><button class="btn small primary" type="button" onclick="resendVerificationEmail()">Resend Verification Email</button>
+       <button class="btn small" type="button" onclick="refreshVerificationStatus()">I've Verified — Refresh Status</button></div>`}</div>`
+    : `<div class="list-row"><h4>✉️ Email <span class="pill grey">No email on account</span></h4>
+       <p>You signed in with your mobile number, so no email verification is needed.</p></div>`;
+  const phoneRow = u.phoneNumber
+    ? `<div class="list-row"><h4>📱 Mobile number <span class="pill green">Verified by OTP</span></h4>
+       <p>${esc(u.phoneNumber)} — this number is verified on your account. You can change it below with a new OTP.</p></div>`
+    : `<div class="list-row"><h4>📱 Mobile number <span class="pill amber">Not verified</span></h4>
+       <p>Verify your mobile number with an SMS OTP code for extra security. This also lets you sign in with your number later.</p>
+       <form id="verifyPhoneForm" class="form-grid">
+         ${field("Mobile number",`<input id="verifyPhone" autocomplete="tel" inputmode="tel" value="${esc(state.profile?.contactPhone||"")}" placeholder="024 XXX XXXX or +971 ...">`,true)}
+         <div class="full" id="verifyRecaptchaBox"></div>
+         <div class="full row-actions"><button class="btn small primary" type="submit" id="verifyPhoneBtn">Send OTP Code</button></div>
+       </form>
+       <form id="verifyPhoneOtpForm" class="form-grid hide" style="margin-top:12px">
+         ${field("OTP code from SMS",`<input id="verifyPhoneOtp" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code">`,true)}
+         <div class="full row-actions"><button class="btn small primary" type="submit">Verify Mobile Number</button></div>
+       </form></div>`;
+  return `<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+    <h4>🔐 Account Security / Verification</h4>
+    <p class="muted">${isVerifiedAccount(u)
+      ? "Your account is <b>verified</b> ✅ — you can pay online, apply to open a shop, and (as an approved seller) submit products."
+      : "Your account is <b>not verified yet</b>. Verify your email (link) or mobile number (SMS OTP) to pay online by Mobile Money/card, apply to open a shop, or submit seller products. Browsing, cart, liked products, profile editing and payment on delivery still work."}</p>
+    ${emailRow}${phoneRow}
+    <div class="row-actions mt"><button class="btn small" type="button" onclick="refreshVerificationStatus()">Refresh Verification Status</button></div>`;
+}
+function showVerificationPrompt(action="continue"){
+  openModal("Verify Your Account 🔐",`
+    <p>For your security, please verify your account before you ${esc(action)}.</p>
+    <p class="muted">Choose either one:</p>
+    <p>✉️ <b>Email:</b> tap the verification link we sent to <b>${esc(state.user?.email||"your email")}</b> (check spam/junk too), or resend it from Profile Settings.</p>
+    <p>📱 <b>Mobile OTP:</b> in Profile Settings → Account Security, enter your mobile number and confirm the SMS code.</p>
+    <p class="muted">Browsing, your cart, liked products and payment on delivery still work without verification. Your cart is saved.</p>
+    <div class="row-actions">
+      <button class="btn primary" onclick="openProfile('settings')">Verify in Profile Settings</button>
+      ${state.user?.email&&!state.user.emailVerified?`<button class="btn gold" onclick="resendVerificationEmail()">Resend Verification Email</button>`:""}
+      <button class="btn" onclick="closeModal()">Later</button>
+    </div>`);
+}
+function requireVerified(action="continue"){
+  if(isAdmin())return true; // never lock the owner/admin out of setup
+  if(isVerifiedAccount())return true;
+  showVerificationPrompt(action);
+  return false;
+}
+async function sendVerificationEmail(user){
+  const settings={url:window.location.origin+window.location.pathname,handleCodeInApp:false};
+  await sendEmailVerification(user,settings);
+}
+window.resendVerificationEmail=async()=>{
+  if(!state.user?.email){toast("This account has no email address.");return;}
+  if(state.user.emailVerified){toast("Your email is already verified ✅");return;}
+  try{
+    await sendVerificationEmail(state.user);
+    toast("Verification email sent to "+state.user.email+". Tap the link in the email, then tap I've Verified.");
+  }catch(err){toast(friendlyError(err));}
+};
+window.refreshVerificationStatus=async()=>{
+  if(!state.user)return;
+  try{
+    await reload(state.user);
+    await state.user.getIdToken(true); // refresh claims so Firestore rules see the new status
+    state.profile.emailVerified=!!state.user.emailVerified;
+    state.profile.phoneVerified=!!state.user.phoneNumber;
+    if(state.user.phoneNumber){state.profile.phoneNumber=state.user.phoneNumber;}
+    await updateDoc(doc(db,"profiles",state.user.uid),{
+      emailVerified:state.profile.emailVerified,phoneVerified:state.profile.phoneVerified,
+      ...(state.user.phoneNumber?{phoneNumber:state.user.phoneNumber}:{}),
+      updatedAt:serverTimestamp()}).catch(()=>{});
+    openProfile("settings");
+    toast(isVerifiedAccount()?"Your account is verified ✅":"Not verified yet — tap the email link or confirm the mobile OTP, then refresh again.");
+  }catch(err){toast(friendlyError(err));}
+};
+async function sendVerifyPhoneOtp(e){
+  e.preventDefault();
+  if(state.user?.phoneNumber){toast("Your mobile number is already verified ✅");return;}
+  const phone=formatPhoneE164(val("verifyPhone"));
+  if(!validE164(phone)){toast("Enter a valid mobile number, e.g. 024 XXX XXXX or +971 ...");return;}
+  const btn=$("verifyPhoneBtn"); if(btn){btn.disabled=true;btn.textContent="Sending code...";}
+  try{
+    verifyPhoneVerifier=await getPhoneVerifier("verifyRecaptchaBox",verifyPhoneVerifier);
+    verifyPhoneConfirmation=await linkWithPhoneNumber(state.user,phone,verifyPhoneVerifier);
+    $("verifyPhoneOtpForm")?.classList.remove("hide");
+    toast("OTP code sent to "+phone);
+    $("verifyPhoneOtp")?.focus();
+  }catch(err){
+    console.error(err); toast(friendlyError(err));
+    try{verifyPhoneVerifier?.clear();}catch(_){}
+    verifyPhoneVerifier=null;
+  }finally{if(btn){btn.disabled=false;btn.textContent="Send OTP Code";}}
+}
+async function verifyPhoneLinkOtp(e){
+  e.preventDefault();
+  if(!verifyPhoneConfirmation){toast("Send the OTP code first.");return;}
+  const phone=formatPhoneE164(val("verifyPhone"));
+  try{
+    await verifyPhoneConfirmation.confirm(val("verifyPhoneOtp"));
+    await reload(state.user);
+    await state.user.getIdToken(true);
+    verifyPhoneConfirmation=null;
+    try{verifyPhoneVerifier?.clear();}catch(_){}
+    verifyPhoneVerifier=null;
+    state.profile.phoneNumber=state.user.phoneNumber||phone;
+    state.profile.contactPhone=state.user.phoneNumber||phone;
+    state.profile.phoneVerified=true;
+    state.profile.emailVerified=!!state.user.emailVerified;
+    await updateDoc(doc(db,"profiles",state.user.uid),{
+      phoneNumber:state.profile.phoneNumber,contactPhone:state.profile.contactPhone,
+      phoneVerified:true,emailVerified:state.profile.emailVerified,updatedAt:serverTimestamp()}).catch(()=>{});
+    toast("Mobile number verified ✅ Your account is now verified.");
+    openProfile("settings");
+  }catch(err){toast(friendlyError(err));}
+}
+
 let authTab="phone";
 window.setAuthTab=tab=>{authTab=tab;openAccount();};
 window.openAccount = () => {
@@ -1453,6 +1270,7 @@ window.openAccount = () => {
         <button class="btn ghost" type="button" onclick="resetPassword()">Forgot / Reset Password</button>
       </div>
       <p class="muted full">Customers, sellers, restaurants and hotels use the same account. Shop owners apply after signing in and are approved by the admin.</p>
+      <p class="muted full">🔐 Creating an account sends a <b>verification link</b> to your email. Prefer an OTP code? Use the Mobile Number tab, or verify your mobile by SMS OTP later in Profile Settings → Account Security.</p>
     </form>`}
     <p class="muted mt">Need help? Email <a href="mailto:luxeandtechwa26@gmail.com">luxeandtechwa26@gmail.com</a> or WhatsApp Ghana +233504223156 / International +971589160551.</p>`);
   if(authTab==="phone"){
@@ -1469,9 +1287,34 @@ window.openAccount = () => {
             await updateProfile(cred.user,{displayName:val("authName")});
             await updateDoc(doc(db,"profiles",cred.user.uid),{displayName:val("authName"),updatedAt:serverTimestamp()}).catch(()=>{});
           }
-          toast("Account created. Welcome to LUXE & TECH!");
+          let emailSent=true;
+          try{ await sendVerificationEmail(cred.user); }
+          catch(verr){ console.error(verr); emailSent=false; }
+          state.user=cred.user;
+          openModal("Account Created — Verify Your Email ✉️",`
+            <p>Welcome to LUXE &amp; TECH! ${emailSent
+              ? `We have sent a <b>verification link</b> to <b>${esc(cred.user.email)}</b>. Open your inbox (check spam/junk too) and tap the link to verify your account.`
+              : `We could not send the verification email just now. Open Profile Settings → Account Security and tap <b>Resend Verification Email</b>.`}</p>
+            <p class="muted">Prefer an OTP code? You can also verify your mobile number by SMS OTP in Profile Settings → Account Security. Verification is needed to pay online, open a shop, or submit seller products — browsing, cart and payment on delivery already work.</p>
+            <div class="row-actions">
+              <button class="btn primary" onclick="openProfile('settings')">Open Account Security</button>
+              <button class="btn" onclick="closeModal()">Continue Shopping</button>
+            </div>`);
+          return;
         }else{
-          await signInWithEmailAndPassword(auth,val("authEmail"),val("authPass"));
+          const cred=await signInWithEmailAndPassword(auth,val("authEmail"),val("authPass"));
+          state.user=cred.user;
+          if(cred.user.email && !cred.user.emailVerified){
+            openModal("Verify Your Account 🔐",`
+              <p>Welcome back! Your email <b>${esc(cred.user.email)}</b> is not verified yet${cred.user.phoneNumber?" (your mobile number is verified, so your account can already pay online and open a shop)":""}.</p>
+              <p class="muted">Tap the verification link in your inbox (check spam/junk), resend it below, or verify your mobile number by SMS OTP in Profile Settings → Account Security.</p>
+              <div class="row-actions">
+                <button class="btn primary" onclick="openProfile('settings')">Verify in Profile Settings</button>
+                <button class="btn gold" onclick="resendVerificationEmail()">Resend Verification Email</button>
+                <button class="btn" onclick="closeModal()">Continue</button>
+              </div>`);
+            return;
+          }
           toast("Welcome back!");
         }
         closeModal();
@@ -1541,7 +1384,11 @@ function friendlyError(e){
   if(m.includes("too-many-requests"))return "Too many attempts. Please wait a while and try again.";
   if(m.includes("captcha")||m.includes("recaptcha"))return "Security check failed. Refresh the page and try again. The admin must also authorize this domain in Firebase.";
   if(m.includes("operation-not-allowed"))return "Phone sign-in is not enabled yet. The admin must enable Phone Authentication in Firebase.";
-  if(m.includes("credential-already-in-use")||m.includes("phone-number-already-exists"))return "That mobile number is already linked to another account.";
+  if(m.includes("credential-already-in-use")||m.includes("phone-number-already-exists"))return "That mobile number is already linked to another account. Sign in with that number instead, or use a different number.";
+  if(m.includes("provider-already-linked"))return "A mobile number is already verified on this account.";
+  if(m.includes("quota-exceeded"))return "SMS limit reached for now. Please verify by email link, or try the OTP again later.";
+  if(m.includes("invalid-app-credential")||m.includes("app-not-authorized"))return "OTP could not be sent from this website yet. The admin must authorize this domain in Firebase Authentication.";
+  if(m.includes("missing-phone-number"))return "Enter your mobile number first.";
   if(m.includes("requires-recent-login"))return "For security, sign out and sign in again, then retry changing your phone number.";
   if(m.includes("permission-denied"))return "Permission denied. The admin may need to deploy the Firebase security rules.";
   if(m.includes("network"))return "Network problem. Check your connection and try again.";
@@ -1562,8 +1409,8 @@ window.openProfile=tab=>{
     body=`
     <div class="profile-head">${avatarHtml(p,state.user,true)}
       <div><h3 style="margin:0">${esc(p.displayName||state.user.displayName||"LUXE & TECH Customer")}</h3>
-      <p class="muted" style="margin:4px 0">${esc(state.user.email||"Phone account")} · ${esc(p.phoneNumber||state.user.phoneNumber||p.contactPhone||"No phone saved")} · Role: ${esc(p.role||"customer")}</p>
-      <div class="row-actions"><button class="btn small" onclick="openDashboard()">${isAdmin()?"Admin Dashboard":isSeller()?"Seller Dashboard":"My Dashboard"}</button>
+      <p class="muted" style="margin:4px 0">${esc(state.user.email||"Phone account")} · ${esc(p.phoneNumber||state.user.phoneNumber||p.contactPhone||"No phone saved")} · Role: ${esc(roleLabel(p.role||"customer"))}</p>
+      <div class="row-actions"><button class="btn small" onclick="openDashboard()">${dashboardTitle()}</button>
       <button class="btn small danger" onclick="doSignOut()">Sign Out</button></div></div></div>
     <form id="profileForm" class="form-grid">
       ${field("Display name",`<input id="pfDisplayName" value="${esc(p.displayName||state.user.displayName||"")}" placeholder="Your name">`)}
@@ -1580,6 +1427,7 @@ window.openProfile=tab=>{
       <div class="full row-actions"><button class="btn primary" type="submit">Save Profile Settings</button>
       ${state.user.email?`<button class="btn" type="button" onclick="resetPassword('${esc(state.user.email)}')">Reset Password</button>`:`<span class="muted">Phone-only account: sign in with an OTP code — no password needed.</span>`}</div>
     </form>
+    ${verificationStatusHtml()}
     <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
     <h4>Change sign-in mobile number</h4>
     <p class="muted">We will send an OTP to the new number to verify it. Your contact phone above can also be updated without changing sign-in.</p>
@@ -1632,6 +1480,8 @@ window.openProfile=tab=>{
   openModal("My Profile",`<div class="tabs">${tabs.map(([id,label])=>`<button class="tab ${profileTab===id?"active":""}" onclick="openProfile('${id}')">${label}</button>`).join("")}</div><div id="profileBody">${body}</div>`,true);
   if(profileTab==="settings"){
     $("profileForm").onsubmit=saveProfileSettings;
+    if($("verifyPhoneForm"))$("verifyPhoneForm").onsubmit=sendVerifyPhoneOtp;
+    if($("verifyPhoneOtpForm"))$("verifyPhoneOtpForm").onsubmit=verifyPhoneLinkOtp;
     $("changePhoneForm").onsubmit=sendChangePhoneOtp;
     $("changePhoneOtpForm").onsubmit=verifyChangePhoneOtp;
   }
@@ -1781,6 +1631,7 @@ function requireAuth(next){
 /* ---------- Shop application ---------- */
 window.openShopApply = () => {
   if (!requireAuth()) return;
+  if (!requireVerified("apply to open a shop")) return;
   openModal("Open Your Online Shop",`
     <p class="muted">Restaurants, hotels and shops: apply to build your online shop on LUXE &amp; TECH. The admin reviews and approves every shop before it goes public.</p>
     <form id="shopApplyForm" class="form-grid">
@@ -1798,6 +1649,7 @@ window.openShopApply = () => {
     </form>`);
   $("shopApplyForm").onsubmit=async e=>{
     e.preventDefault();
+    if (!requireVerified("apply to open a shop")) return;
     try{
       await addDoc(collection(db,"shopApplications"),{
         ownerId:state.user.uid, shopType:val("saType"), name:val("saName"), ownerName:val("saOwner"),
@@ -1820,6 +1672,8 @@ window.openCheckout = () => {
   const addr=defaultAddress();
   openModal("Checkout",`
     <div class="totals mb">${Object.entries(totals).map(([c,t])=>`<div class="row"><span>Total (${c}) incl. delivery</span><b>${money(t.total,c)}</b></div>`).join("")}</div>
+    ${state.user&&!isAdmin()&&!isVerifiedAccount()?`<p class="muted mb">🔐 Your account is not verified yet. You can still choose <b>Payment on Delivery</b>, but Mobile Money/card payment needs a verified account — verify your email link or mobile OTP in Profile Settings → Account Security.</p>`
+      :!state.user?`<p class="muted mb">You are checking out as a guest: <b>Payment on Delivery</b> and WhatsApp orders work. Sign in and verify your account to pay online by Mobile Money or card.</p>`:""}
     <form id="checkoutForm" class="form-grid">
       ${savedAddresses.length?field("Saved home / residential address",`<select id="coSavedAddress" onchange="applySavedAddress(this.value)">
         <option value="">Enter a different address</option>
@@ -1838,16 +1692,18 @@ window.openCheckout = () => {
       <div class="full"><b>Choose how to pay</b>
         <div class="pay-methods" role="radiogroup" aria-label="Payment method">
           <label class="pay-method"><input type="radio" name="pay" value="momo" checked>
-            <span><b>📱 Mobile Money</b><span>Pay now with MTN, Telecel or AirtelTigo Mobile Money via Paystack.</span></span></label>
+            <span><b>📱 Mobile Money</b><span>MTN, Telecel (Vodafone) or AirtelTigo will send an approval prompt / OTP to your phone. You approve the payment on your own phone with the OTP and your MoMo PIN.</span></span></label>
           <label class="pay-method"><input type="radio" name="pay" value="card">
-            <span><b>💳 ATM / Debit / Credit Card</b><span>Pay now securely by card via Paystack.</span></span></label>
+            <span><b>💳 ATM / Debit / Credit Card</b><span>Pay securely by card via Paystack. Your bank may send an OTP or open a 3-D Secure page for you to approve the payment.</span></span></label>
           <label class="pay-method"><input type="radio" name="pay" value="delivery">
             <span><b>🚚 Payment on Delivery</b><span>Pay cash or Mobile Money when your order arrives. We will call/WhatsApp to confirm.</span></span></label>
         </div>
+        <p class="muted" style="margin:8px 0 0">🔐 <b>Never share your OTP or PIN with LUXE &amp; TECH or anyone else.</b> Enter your MoMo OTP/PIN only on your network provider's prompt, and your bank OTP only on the Paystack / bank approval screen. We will never call or message you asking for a code.</p>
       </div>
       <div class="full" id="momoFields"><div class="form-grid">
         ${field("Mobile Money network",`<select id="coNetwork"><option>MTN</option><option>Telecel</option><option>AirtelTigo</option></select>`)}
         ${field("Mobile Money number",`<input id="coMomo" placeholder="0XX XXX XXXX">`)}
+        <p class="muted full" style="margin:0">Keep this phone nearby: your network (MTN / Telecel / AirtelTigo) will send the approval prompt to this number. Approve it within about 3 minutes with the OTP and your MoMo PIN.</p>
       </div></div>
       ${currencies.length>1?`<p class="muted full">Your cart has both GHS and USD items. Online payment works for one currency at a time — please use Payment on Delivery, or check out each currency separately.</p>`:""}
       ${currencies.includes("USD")&&!LUXE_CONFIG.allowUsdPaystack?`<p class="muted full">USD orders are confirmed by WhatsApp / payment on delivery unless the admin enables USD online payment.</p>`:""}
@@ -1896,6 +1752,7 @@ async function placeOrder(e){
   const totals=cartTotals(); const currencies=Object.keys(totals);
   const online = method==="momo"||method==="card";
   if (online && !state.user) { toast("Please sign in to pay online, or choose Payment on Delivery."); openAccount(); return; }
+  if (online && !requireVerified("pay online by Mobile Money or card")) return;
   if (online && currencies.length>1) { toast("Online payment is one currency at a time. Use Payment on Delivery or split your cart."); return; }
   const currency=currencies[0];
   if (online && currency==="USD" && !LUXE_CONFIG.allowUsdPaystack) { toast("USD online payment is not enabled. Choose Payment on Delivery or WhatsApp."); return; }
@@ -1921,38 +1778,75 @@ async function placeOrder(e){
     state.cart=[]; saveCart();
     openModal("Order Received 🎉",`<p>Thank you, ${esc(order.customer.name)}! Your order is <b>pending confirmation</b>. We will call or WhatsApp <b>${esc(order.customer.phone)}</b> to confirm delivery. You will pay on delivery.</p>
       <p class="muted">Order ID: ${esc(orderRef.id)}</p>
+      ${state.user&&!isAdmin()&&!isVerifiedAccount()?`<p class="muted">🔐 Tip: verify your email link or mobile OTP in Profile Settings → Account Security to unlock online Mobile Money/card payment and opening a shop.</p>
+      <button class="btn gold" onclick="openProfile('settings')">Verify My Account</button>`:""}
       <button class="btn primary" onclick="closeModal()">Continue Shopping</button>`);
     return;
   }
   if (!LUXE_CONFIG.paystackPublicKey || typeof PaystackPop==="undefined") {
     await updateDoc(orderRef,{paymentStatus:"awaiting_payment_setup",orderStatus:"pending_confirmation"}).catch(()=>{});
     state.cart=[]; saveCart();
-    openModal("Order Saved",`<p>Online ${method==="momo"?"Mobile Money":"card"} payment is being set up, so we have saved your order as <b>pending confirmation</b> instead of charging you. We will contact you to complete payment, or you can pay on delivery.</p>
+    openModal("Order Saved",`<p>Online ${method==="momo"?"Mobile Money":"card"} payment is being set up, so we have saved your order as <b>pending confirmation</b> instead of charging you. Once payments are activated, ${method==="momo"?"your network provider (MTN / Telecel / AirtelTigo) will send an approval prompt / OTP to your phone and you will approve with your MoMo PIN":"your bank may send an OTP / 3-D Secure approval during card payment"}. For now we will contact you to complete payment, or you can pay on delivery.</p>
       <p class="muted">Order ID: ${esc(orderRef.id)}</p><button class="btn primary" onclick="closeModal()">Done</button>`);
     return;
   }
   const amountPesewas=Math.round(totals[currency].total*100);
   const reference="LUXE-"+orderRef.id+"-"+Date.now();
-  const handler=PaystackPop.setup({
-    key:LUXE_CONFIG.paystackPublicKey, email:order.customer.email, amount:amountPesewas,
-    currency, ref:reference,
-    channels: method==="momo" ? ["mobile_money"] : ["card"],
-    metadata:{orderId:orderRef.id, customerName:order.customer.name, phone:order.customer.phone},
-    callback: async response=>{
-      // Client callback alone is NOT proof of payment: mark for server verification.
-      await updateDoc(orderRef,{paystackReference:response.reference||reference,
-        paymentStatus:"payment_submitted_pending_verification",orderStatus:"pending_verification"}).catch(()=>{});
-      state.cart=[]; saveCart();
-      openModal("Payment Submitted",`<p>Thank you! Your payment reference is <b>${esc(response.reference||reference)}</b>. We will verify the payment and confirm your order by phone/WhatsApp shortly.</p>
-        <button class="btn primary" onclick="closeModal()">Done</button>`);
-    },
-    onClose: async ()=>{
-      await updateDoc(orderRef,{paystackReference:reference,paymentStatus:"payment_not_completed",orderStatus:"pending_confirmation"}).catch(()=>{});
-      openModal("Payment Not Completed",`<p>Your order is saved as <b>pending confirmation</b> and you have not been charged by us. We will contact you, or you can pay on delivery.</p>
-        <p class="muted">Order ID: ${esc(orderRef.id)}</p><button class="btn primary" onclick="closeModal()">Done</button>`);
-    }
-  });
-  handler.openIframe();
+  const amountText=money(totals[currency].total,currency);
+  // Instruction/confirmation step BEFORE Paystack opens, so the customer
+  // knows the approval prompt/OTP comes from their provider or bank.
+  openModal(method==="momo"?"📱 Approve on Your Phone":"💳 Bank Approval May Be Required", method==="momo"
+    ? `<p>You are paying <b>${esc(amountText)}</b> by <b>${esc(order.momoNetwork)} Mobile Money</b> from <b>${esc(order.momoPhone)}</b>.</p>
+       <ol style="line-height:1.7;padding-left:20px">
+         <li>Keep that phone nearby and unlocked.</li>
+         <li>${esc(order.momoNetwork)} will send an <b>approval prompt / OTP</b> to your phone.</li>
+         <li>Approve within <b>about 3 minutes</b>: enter the OTP if asked, then confirm with your <b>MoMo PIN</b> — only on the provider prompt / Paystack screen.</li>
+       </ol>
+       <p>🔐 <b>Never share your OTP or MoMo PIN with LUXE &amp; TECH or anyone.</b> We will never ask for it.</p>`
+    : `<p>You are paying <b>${esc(amountText)}</b> by ATM / debit / credit card through Paystack.</p>
+       <p>Your bank may send an <b>OTP</b> or open a <b>3-D Secure approval</b> page. Approve the payment there to complete it, and keep your phone nearby.</p>
+       <p>🔐 <b>Never share your bank OTP or card PIN with LUXE &amp; TECH or anyone.</b> Enter codes only on the Paystack / bank approval screen.</p>`,
+    false);
+  const body=$("modalBody");
+  body.insertAdjacentHTML("beforeend",`<div class="row-actions mt">
+    <button class="btn primary" id="confirmPayBtn">Continue to ${method==="momo"?"Mobile Money Approval":"Secure Card Payment"}</button>
+    <button class="btn" id="cancelPayBtn">Cancel</button></div>`);
+  $("cancelPayBtn").onclick=async()=>{
+    await updateDoc(orderRef,{paystackReference:reference,paymentStatus:"payment_not_completed",orderStatus:"pending_confirmation"}).catch(()=>{});
+    openCheckout();
+    toast("Payment cancelled. Your order is saved as pending confirmation — you can pay on delivery.");
+  };
+  $("confirmPayBtn").onclick=async()=>{
+    const cbtn=$("confirmPayBtn"); cbtn.disabled=true; cbtn.textContent="Opening secure payment...";
+    // Awaiting the provider/bank approval prompt. NOT paid yet.
+    await updateDoc(orderRef,{paystackReference:reference,
+      paymentStatus:"awaiting_provider_approval",orderStatus:"pending_payment"}).catch(()=>{});
+    const handler=PaystackPop.setup({
+      key:LUXE_CONFIG.paystackPublicKey, email:order.customer.email, amount:amountPesewas,
+      currency, ref:reference,
+      channels: method==="momo" ? ["mobile_money"] : ["card"],
+      metadata:{orderId:orderRef.id, customerName:order.customer.name, phone:order.customer.phone,
+        paymentMethod:method, momoNetwork:order.momoNetwork||"", momoPhone:order.momoPhone||""},
+      callback: async response=>{
+        // Client callback alone is NOT proof of payment. The order stays
+        // pending verification until the Paystack webhook / Verify API
+        // (server) or the admin confirms it in the Paystack dashboard.
+        await updateDoc(orderRef,{paystackReference:response.reference||reference,
+          paymentStatus:"payment_submitted_pending_verification",orderStatus:"pending_verification"}).catch(()=>{});
+        state.cart=[]; saveCart();
+        openModal("Payment Submitted ✅",`<p>Thank you! Your payment reference is <b>${esc(response.reference||reference)}</b>.</p>
+          <p>We are verifying your ${method==="momo"?"Mobile Money":"card"} payment with Paystack and will confirm your order by phone/WhatsApp shortly. Please do not pay again for this order.</p>
+          <button class="btn primary" onclick="closeModal()">Done</button>`);
+      },
+      onClose: async ()=>{
+        await updateDoc(orderRef,{paystackReference:reference,paymentStatus:"payment_not_completed",orderStatus:"pending_confirmation"}).catch(()=>{});
+        openModal("Payment Not Completed",`<p>The ${method==="momo"?"provider approval":"bank approval"} was not completed, so your order is saved as <b>pending confirmation</b> and you have not been charged by us. If you approved on your phone but closed this page, contact us with your order ID before paying again.</p>
+          <p class="muted">Order ID: ${esc(orderRef.id)}</p><button class="btn primary" onclick="closeModal()">Done</button>`);
+      }
+    });
+    closeModal();
+    handler.openIframe();
+  };
 }
 
 /* ---------- Dashboard (admin / seller / customer) ---------- */
@@ -1960,8 +1854,8 @@ let dashTab="overview";
 window.openOrders=async()=>{await openDashboard();dashTab="orders";await renderDashboard();};
 window.openDashboard = async () => {
   if (!requireAuth()) return;
-  dashTab = isAdmin() ? "approvals" : "overview";
-  openModal(isAdmin()?"Admin Dashboard":isSeller()?"Seller Dashboard":"My Dashboard",
+  dashTab = canApprove() ? "approvals" : isProductEditor() ? "products" : (isOrderManager()||isSupport()) ? "orders" : "overview";
+  openModal(dashboardTitle(),
     `<div class="spinner"></div>`, true);
   await renderDashboard();
 };
@@ -1971,29 +1865,39 @@ async function fetchAll(name, constraints=[]){
 }
 async function renderDashboard(){
   const tabs = isAdmin()
-    ? [["approvals","Shop Approvals"],["productApprovals","Product Approvals"],["products","All Products"],["addProduct","Add Product"],["shops","Shops"],["orders","Orders"]]
-    : isSeller()
-      ? [["overview","Overview"],["myProducts","My Products"],["addProduct","Add Product"],["orders","My Orders"]]
-      : [["overview","Overview"],["orders","My Orders"]];
+    ? [["approvals","Shop Approvals"],["productApprovals","Product Approvals"],["products","All Products"],["addProduct","Add Product"],["shops","Shops"],["orders","Orders"],["team","👥 Team / Workers"]]
+    : myRole()==="manager"
+      ? [["approvals","Shop Approvals"],["productApprovals","Product Approvals"],["products","All Products"],["addProduct","Add Product"],["shops","Shops"],["orders","Orders"]]
+      : isProductEditor()
+        ? [["overview","Overview"],["products","All Products"],["addProduct","Add Product"]]
+        : isOrderManager()
+          ? [["overview","Overview"],["orders","All Orders"]]
+          : isSupport()
+            ? [["overview","Overview"],["orders","Orders (view)"],["approvals","Shop Applications (view)"],["shops","Shops (view)"]]
+            : isSeller()
+              ? [["overview","Overview"],["myProducts","My Products"],["addProduct","Add Product"],["orders","My Orders"]]
+              : [["overview","Overview"],["orders","My Orders"]];
   if (!tabs.some(t=>t[0]===dashTab)) dashTab=tabs[0][0];
   let body=`<div class="tabs">${tabs.map(([id,label])=>`<button class="tab ${dashTab===id?"active":""}" onclick="setDashTab('${id}')">${label}</button>`).join("")}</div><div id="dashBody"><div class="spinner"></div></div>`;
   $("modalBody").innerHTML=body;
   try{ await renderDashTab(); }catch(e){ console.error(e); $("dashBody").innerHTML=`<div class="empty"><h3>Could not load dashboard</h3><p>${esc(friendlyError(e))}</p></div>`; }
 }
 window.setDashTab = async id=>{ dashTab=id; await renderDashboard(); };
-const statusPill = s => `<span class="pill ${s==="approved"||s==="active"||s==="delivered"?"green":s==="rejected"||s==="cancelled"?"red":s==="pending"||String(s).includes("pending")?"amber":"grey"}">${esc(String(s||"").replaceAll("_"," "))}</span>`;
+const STATUS_LABELS={pending_payment:"Awaiting payment",awaiting_provider_approval:"Awaiting provider/bank approval",payment_submitted_pending_verification:"Payment submitted — verifying",paid_verified:"Paid ✓ verified",payment_not_completed:"Payment not completed",payment_failed:"Payment failed",awaiting_payment_setup:"Payment setup pending",pay_on_delivery:"Pay on delivery",pending_confirmation:"Pending confirmation",pending_verification:"Verifying payment",processing:"Processing"};
+const statusPill = s => `<span class="pill ${s==="approved"||s==="active"||s==="delivered"||s==="paid_verified"?"green":s==="rejected"||s==="cancelled"||s==="payment_failed"?"red":s==="pending"||String(s).includes("pending")||String(s).includes("awaiting")?"amber":"grey"}">${esc(STATUS_LABELS[s]||String(s||"").replaceAll("_"," "))}</span>`;
 
 async function renderDashTab(){
   const el=$("dashBody");
   if (dashTab==="overview") {
     const myApps = await fetchAll("shopApplications",[where("ownerId","==",state.user.uid)]).catch(()=>[]);
-    el.innerHTML = `<p><b>${esc(state.profile?.displayName||state.user.email)}</b> · Role: ${esc(state.profile?.role||"customer")}</p>
+    el.innerHTML = `<p><b>${esc(state.profile?.displayName||state.user.email)}</b> · Role: ${esc(roleLabel(myRole()))}</p>
+      ${isStaff()&&!isAdmin()?`<p class="muted">You are a LUXE &amp; TECH worker. Use the tabs above for your duties. Only the owner (admin) can change worker roles.</p>`:""}
       ${myApps.length?`<h4>My shop applications</h4>`+myApps.map(a=>`<div class="list-row"><h4>${esc(a.name)} ${statusPill(a.status)}</h4><p>${esc(a.shopType)} · ${esc(a.town)}, ${esc(a.country)}</p></div>`).join(""):""}
-      <div class="row-actions"><button class="btn gold" onclick="openShopApply()">Open a Shop</button>
-      ${isSeller()?`<button class="btn primary" onclick="setDashTab('addProduct')">Add Product</button>`:""}</div>`;
+      <div class="row-actions">${isStaff()?"":`<button class="btn gold" onclick="openShopApply()">Open a Shop</button>`}
+      ${isSeller()||canManageProducts()?`<button class="btn primary" onclick="setDashTab('addProduct')">Add Product</button>`:""}</div>`;
     return;
   }
-  if (dashTab==="approvals" && isAdmin()) {
+  if (dashTab==="approvals" && (canApprove()||isSupport())) {
     const apps=(await fetchAll("shopApplications")).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
     const pending=apps.filter(a=>a.status==="pending");
     el.innerHTML = `<div class="stats"><div class="stat"><b>${pending.length}</b><span>Pending shops</span></div>
@@ -2002,14 +1906,14 @@ async function renderDashTab(){
       (apps.length?apps.map(a=>`<div class="list-row"><h4>${esc(a.name)} ${statusPill(a.status)}</h4>
         <p>${esc(a.shopType)} · Owner: ${esc(a.ownerName)} · ${esc(a.phone)} · ${esc(a.email)}</p>
         <p>📍 ${esc(a.town)}, ${esc(a.country)}</p><p>${esc(a.description||"")}</p>
-        ${a.status==="pending"?`<div class="row-actions">
+        ${a.status==="pending"&&canApprove()?`<div class="row-actions">
           <button class="btn primary small" onclick="approveShop('${a.id}')">Approve Shop</button>
           <button class="btn danger small" onclick="rejectShop('${a.id}')">Reject</button></div>`:""}
       </div>`).join(""):`<div class="empty"><h3>No shop applications yet</h3><p>Applications from restaurants, hotels and shops will appear here for your approval.</p></div>`);
     return;
   }
   if ((dashTab==="productApprovals"||dashTab==="products"||dashTab==="myProducts")) {
-    let products = isAdmin() ? await fetchAll("products")
+    let products = (canApprove()||isProductEditor()) ? await fetchAll("products")
       : await fetchAll("products",[where("sellerId","==",state.user.uid)]);
     if (dashTab==="productApprovals") products=products.filter(p=>p.status==="pending");
     products.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
@@ -2018,31 +1922,39 @@ async function renderDashTab(){
       <p>${money(p.price,p.currency)} · ${esc(catLabel(p.category))} · ${esc(p.shopName||"")} · Stock ${Number(p.stock)||0} · ${esc(p.condition||"")} · ${esc(p.originCountry||"")}</p>
       <p>${[p.brand,p.model,p.yearOfProduction?`Year ${p.yearOfProduction}`:""].filter(Boolean).map(esc).join(" · ")||"Brand / model / year not added yet"}</p>
       <div class="row-actions">
-        ${isAdmin()&&p.status!=="active"?`<button class="btn primary small" onclick="setProductStatus('${p.id}','active')">Approve / Publish</button>`:""}
-        ${isAdmin()&&p.status==="active"?`<button class="btn small" onclick="setProductStatus('${p.id}','archived')">Unpublish</button>`:""}
-        ${isAdmin()&&p.status==="pending"?`<button class="btn danger small" onclick="setProductStatus('${p.id}','rejected')">Reject</button>`:""}
-        <button class="btn small" onclick="openProductForm('${p.id}')">✏️ Edit details</button>
-        <button class="btn danger small" onclick="deleteProduct('${p.id}')">Delete</button>
+        ${canApprove()&&p.status!=="active"?`<button class="btn primary small" onclick="setProductStatus('${p.id}','active')">Approve / Publish</button>`:""}
+        ${canApprove()&&p.status==="active"?`<button class="btn small" onclick="setProductStatus('${p.id}','archived')">Unpublish</button>`:""}
+        ${canApprove()&&p.status==="pending"?`<button class="btn danger small" onclick="setProductStatus('${p.id}','rejected')">Reject</button>`:""}
+        ${canManageProducts()||p.sellerId===state.user.uid?`<button class="btn small" onclick="openProductForm('${p.id}')">✏️ Edit details</button>`:""}
+        ${isAdmin()||myRole()==="manager"||p.sellerId===state.user.uid?`<button class="btn danger small" onclick="deleteProduct('${p.id}')">Delete</button>`:""}
       </div></div>`).join("")
       : `<div class="empty"><h3>${dashTab==="productApprovals"?"No products waiting for approval":"No products yet"}</h3>
-         <p>${isAdmin()?"Add your first product — you control everything that goes live.":"Submit a product and the admin will approve it before it goes live."}</p>
+         <p>${isAdmin()?"Add your first product — you control everything that goes live.":canApprove()?"Add a product or wait for submissions to approve.":"Submit a product and the admin/manager will approve it before it goes live."}</p>
          <p class="mt"><button class="btn primary" onclick="setDashTab('addProduct')">Add Product</button></p></div>`;
     return;
   }
-  if (dashTab==="addProduct") { el.innerHTML=productFormHtml(null); bindProductForm(null); return; }
-  if (dashTab==="shops" && isAdmin()) {
+  if (dashTab==="addProduct") {
+    if(!isAdmin()&&!isVerifiedAccount()){
+      el.innerHTML=`<div class="empty"><div class="big">🔐</div><h3>Verify your account to submit products</h3>
+        <p>For security, sellers and product workers verify their email (link) or mobile number (SMS OTP) before submitting products for approval.</p>
+        <p class="mt"><button class="btn primary" onclick="openProfile('settings')">Verify in Profile Settings</button></p></div>`;
+      return;
+    }
+    el.innerHTML=productFormHtml(null); bindProductForm(null); return;
+  }
+  if (dashTab==="shops" && (canManageShops()||isSupport())) {
     const shops=await fetchAll("shops");
-    el.innerHTML = `<div class="row-actions mb"><button class="btn primary" onclick="openShopForm()">+ Add Shop / Restaurant / Hotel</button></div>` +
+    el.innerHTML = (canManageShops()?`<div class="row-actions mb"><button class="btn primary" onclick="openShopForm()">+ Add Shop / Restaurant / Hotel</button></div>`:`<p class="muted">Read-only view for customer support.</p>`) +
       (shops.length?shops.map(s=>`<div class="list-row"><h4>${esc(s.name)} ${statusPill(s.status)}</h4>
         <p>${esc(s.shopType)} · ${esc(s.town||"")}, ${esc(s.country||"")} · ${esc(s.phone||"")}</p><p>${esc(s.description||"")}</p>
-        <div class="row-actions"><button class="btn small" onclick="openShopForm('${s.id}')">Edit</button>
-        <button class="btn danger small" onclick="deleteShop('${s.id}')">Delete</button></div></div>`).join("")
+        ${canManageShops()?`<div class="row-actions"><button class="btn small" onclick="openShopForm('${s.id}')">Edit</button>
+        ${isAdmin()?`<button class="btn danger small" onclick="deleteShop('${s.id}')">Delete</button>`:""}</div>`:""}</div>`).join("")
       :`<div class="empty"><h3>No shops yet</h3><p>Add a shop yourself, or approve a shop application.</p></div>`);
     return;
   }
   if (dashTab==="orders") {
     let orders=[];
-    if (isAdmin()) orders=await fetchAll("orders");
+    if (canViewAllOrders()) orders=await fetchAll("orders");
     else if (isSeller()) orders=await fetchAll("orders",[where("sellerIds","array-contains",state.user.uid)]).catch(()=>[]);
     else orders=await fetchAll("orders",[where("customerId","==",state.user.uid)]).catch(()=>[]);
     orders.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
@@ -2052,14 +1964,56 @@ async function renderDashTab(){
       <p>${(o.items||[]).map(i=>`${esc(i.title)}${[i.model,i.yearOfProduction].filter(Boolean).length?` (${esc([i.model,i.yearOfProduction].filter(Boolean).join(" · "))})`:""} x${i.qty}`).join(", ")}</p>
       <p>Payment: <b>${esc(o.paymentMethod)}</b>${o.momoNetwork?` (${esc(o.momoNetwork)} ${esc(o.momoPhone||"")})`:""}${o.paystackReference?` · Ref: ${esc(o.paystackReference)}`:""} ·
       ${Object.entries(o.totalsByCurrency||{}).map(([c,t])=>money(t.total,c)).join(" + ")}</p>
-      ${isAdmin()||isSeller()?`<div class="row-actions">
+      ${canUpdateOrders()||isSeller()?`<div class="row-actions">
         ${["pending_confirmation","confirmed","preparing","out_for_delivery","delivered","cancelled"].map(s=>
           `<button class="btn small ${o.orderStatus===s?"primary":""}" onclick="setOrderStatus('${o.id}','${s}')">${s.replaceAll("_"," ")}</button>`).join("")}
       </div>`:""}
     </div>`).join("") : `<div class="empty"><h3>No orders yet</h3><p>Orders will appear here as customers buy.</p></div>`;
     return;
   }
+  if (dashTab==="team" && isAdmin()) {
+    teamProfiles=(await fetchAll("profiles")).sort((a,b)=>String(a.displayName||a.email||"").localeCompare(String(b.displayName||b.email||"")));
+    el.innerHTML=`<h3 style="margin-top:0">👥 Team / Workers</h3>
+      <p class="muted">Workers must first <b>create their own account</b> on this website (their own email or mobile number — never share your owner password) and <b>verify</b> it in Profile Settings → Account Security. Then find them below and set their role.</p>
+      <p class="muted"><b>Manager</b> approves shops/products, manages shops &amp; orders · <b>Product Editor</b> adds/edits products (pending approval) · <b>Order Manager</b> updates order/delivery status · <b>Support</b> read-only orders/shops. Only you (admin) can change roles. To remove a worker, set their role back to <b>Customer</b>.</p>
+      <div class="form-grid"><div class="field full"><label>Search worker by name, email or phone</label>
+      <input id="teamSearch" placeholder="e.g. Ama, ama@example.com, 024..." oninput="renderTeamList()"></div></div>
+      <div id="teamList"></div>`;
+    renderTeamList();
+    return;
+  }
 }
+let teamProfiles=[];
+window.renderTeamList=()=>{
+  const box=$("teamList"); if(!box)return;
+  const q=($("teamSearch")?.value||"").toLowerCase().trim();
+  const list=teamProfiles.filter(u=>!q||[u.displayName,u.email,u.phoneNumber,u.contactPhone].some(v=>String(v||"").toLowerCase().includes(q)));
+  const roleOptions=["customer","support","order_manager","product_editor","manager","seller","admin"];
+  box.innerHTML=list.length?list.map(u=>{
+    const verified=u.emailVerified||u.phoneVerified;
+    const isMe=u.id===state.user.uid;
+    return `<div class="list-row"><h4>${esc(u.displayName||"No name yet")} ${statusPill(u.role==="admin"?"approved":u.role==="customer"?"pending":"active")}</h4>
+      <p>${esc(u.email||"Phone account")} · ${esc(u.phoneNumber||u.contactPhone||"No phone saved")}</p>
+      <p>Current role: <b>${esc(roleLabel(u.role||"customer"))}</b> · ${verified?'<span class="pill green">Verified ✓</span>':'<span class="pill amber">Not verified yet</span>'}</p>
+      ${isMe?`<p class="muted">👑 This is you, the owner. Your role is locked here so you cannot demote yourself by accident.</p>`
+      :`<div class="row-actions"><select id="teamRole-${u.id}" aria-label="Role for ${esc(u.displayName||u.email||"worker")}">${roleOptions.map(r=>`<option value="${r}" ${u.role===r?"selected":""}>${esc(roleLabel(r))}</option>`).join("")}</select>
+        <button class="btn primary small" onclick="saveTeamRole('${u.id}')">Save Role</button></div>`}
+    </div>`;}).join("")
+    :`<div class="empty"><h3>No matching account</h3><p>Ask the worker to create an account on the website first, verify it, then search their email or phone here.</p></div>`;
+};
+window.saveTeamRole=async uid=>{
+  if(!isAdmin()){toast("Only the owner (admin) can change worker roles.");return;}
+  if(uid===state.user.uid){toast("You cannot change your own owner role here.");return;}
+  const role=val("teamRole-"+uid);
+  const worker=teamProfiles.find(u=>u.id===uid)||{};
+  if(role==="admin"&&!confirm("Make "+(worker.displayName||worker.email||"this worker")+" a full ADMIN? They will have complete control, including team roles and payments settings. Only do this for a co-owner you fully trust."))return;
+  if(role!=="customer"&&!(worker.emailVerified||worker.phoneVerified)&&!confirm("This worker has not verified their email/mobile yet. Workers should verify first (Profile Settings → Account Security). Promote anyway?"))return;
+  try{
+    await updateDoc(doc(db,"profiles",uid),{role,updatedAt:serverTimestamp()});
+    worker.role=role; renderTeamList();
+    toast("Role updated: "+(worker.displayName||worker.email||"worker")+" is now "+roleLabel(role)+" ✅");
+  }catch(e){toast(friendlyError(e));}
+};
 window.approveShop = async appId => {
   const snap=await getDoc(doc(db,"shopApplications",appId)); if(!snap.exists())return;
   const a=snap.data();
@@ -2069,7 +2023,9 @@ window.approveShop = async appId => {
     phone:a.phone,email:a.email,town:a.town,country:a.country,logoUrl:a.logoUrl||"",coverUrl:a.coverUrl||"",
     description:a.description,status:"approved",createdAt:serverTimestamp()});
   batch.update(doc(db,"shopApplications",appId),{status:"approved",shopId:shopRef.id});
-  batch.update(doc(db,"profiles",a.ownerId),{role:"seller"});
+  const ownerSnap=await getDoc(doc(db,"profiles",a.ownerId)).catch(()=>null);
+  if(ownerSnap?.exists()&&(!ownerSnap.data().role||ownerSnap.data().role==="customer"))
+    batch.update(doc(db,"profiles",a.ownerId),{role:"seller"});
   await batch.commit(); toast("Shop approved and live 🏬"); await loadCatalog(); await renderDashboard();
 };
 window.rejectShop = async id=>{ await updateDoc(doc(db,"shopApplications",id),{status:"rejected"}); toast("Application rejected."); await renderDashboard(); };
@@ -2136,15 +2092,16 @@ function productFormHtml(p){
       <div id="pfSpecRows">${(entries.length?entries:[{key:"",value:""}]).map(specRowHtml).join("")}</div>
       <button class="btn small" type="button" onclick="addSpecRow()">+ Add specification</button>
     </div>
-    ${isAdmin()?field("Status",`<select id="pfStatus">${["active","pending","archived"].map(s=>`<option ${p.status===s?"selected":""}>${s}</option>`).join("")}</select>`):""}
+    ${canPublishProducts()?field("Status",`<select id="pfStatus">${["active","pending","archived"].map(s=>`<option ${p.status===s?"selected":""}>${s}</option>`).join("")}</select>`):""}
     <div class="field"><label>Featured</label><label style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--text)"><input type="checkbox" id="pfFeatured" ${p.featured?"checked":""} style="width:auto"> Show as featured</label></div>
-    <div class="full row-actions"><button class="btn primary" type="submit">${p.id?"Save All Updates":isAdmin()?"Add Product":"Submit for Approval"}</button></div>
-    ${!isAdmin()?`<p class="muted full">Seller products stay pending until the admin approves them. Editing a live seller product sends it back to pending for approval.</p>`:""}
+    <div class="full row-actions"><button class="btn primary" type="submit">${p.id?"Save All Updates":canPublishProducts()?"Add Product":"Submit for Approval"}</button></div>
+    ${!canPublishProducts()?`<p class="muted full">Your products stay pending until the admin or manager approves them. Editing a live product sends it back to pending for approval.</p>`:""}
   </form>`;
 }
 function bindProductForm(existing){
   $("productForm").onsubmit=async e=>{
     e.preventDefault();
+    if(!isAdmin()&&!isVerifiedAccount()){toast("Verify your email or mobile OTP in Profile Settings → Account Security before submitting products.");return;}
     const btn=e.target.querySelector("button[type=submit]"); btn.disabled=true; btn.textContent="Saving...";
     try{
       let images=val("pfImages").split("\n").map(s=>s.trim()).filter(Boolean);
@@ -2180,18 +2137,19 @@ function bindProductForm(existing){
         images,description:val("pfDesc"),specifications,
         specs:specifications.map(x=>`${x.key}: ${x.value}`).join("\n"),
         featured:$("pfFeatured").checked,
-        status:isAdmin()?val("pfStatus"):"pending",
+        status:canPublishProducts()?val("pfStatus"):"pending",
         updatedAt:serverTimestamp()
       };
       if (existing?.id) await updateDoc(doc(db,"products",existing.id),data);
       else await addDoc(collection(db,"products"),{...data,createdAt:serverTimestamp()});
-      toast(existing?.id?(isAdmin()?"Product details updated.":"Product updates submitted for admin approval."):isAdmin()?"Product saved.":"Product submitted for admin approval.");
+      toast(existing?.id?(canPublishProducts()?"Product details updated.":"Product updates submitted for approval."):canPublishProducts()?"Product saved.":"Product submitted for approval.");
       await loadCatalog();
-      dashTab=isAdmin()?"products":"myProducts"; await renderDashboard();
+      dashTab=canManageProducts()?"products":"myProducts"; await renderDashboard();
     }catch(err){ console.error(err); toast(friendlyError(err)); btn.disabled=false; btn.textContent="Save Product"; }
   };
 }
 window.openProductForm = async id=>{
+  if(!requireVerified("submit or edit seller products"))return;
   const snap=await getDoc(doc(db,"products",id));
   const p={id,...snap.data()};
   $("dashBody").innerHTML=productFormHtml(p); bindProductForm(p);
@@ -2226,7 +2184,7 @@ window.openShopForm = async (id="")=>{
 
 /* ---------- Customer assistant chatbot (rule-based, no API key) ---------- */
 let chatStarted=false;
-const CHAT_CHIPS=["How do I order?","Mobile Money","ATM card","Payment on delivery","Delivery areas","Open a shop","Track / help with account","Contact LUXE & TECH"];
+const CHAT_CHIPS=["How do I order?","Mobile Money","ATM card","Payment on delivery","Delivery areas","Open a shop","Work with LUXE & TECH","Track / help with account","Contact LUXE & TECH"];
 function initChatbot(){
   $("chatChips").innerHTML=CHAT_CHIPS.map(c=>`<button type="button" onclick="chatAsk('${c.replaceAll("'","")}')">${esc(c)}</button>`).join("");
   $("chatForm").onsubmit=e=>{e.preventDefault();const v=val("chatInput");if(!v)return;$("chatInput").value="";chatAsk(v);};
@@ -2267,6 +2225,8 @@ function chatProductSearch(q){
 function chatReply(raw){
   const q=String(raw||"").toLowerCase();
   const contactHtml=whatsappChoiceHtml("Hello LUXE & TECH, I need help.");
+  if(/(worker|staff|employee|join.*team|work with|work for|help run|team member|get a job)/.test(q))
+    return {text:"👥 Working with LUXE & TECH: first create your own account on this website with your own email or mobile number, then verify it in Profile Settings → Account Security (email link or SMS OTP). Tell the owner the email/phone you used — the owner then promotes you in Dashboard → Team / Workers to Manager, Product Editor, Order Manager or Support. Never use or share the owner's password; every worker signs in with their own account."};
   const productIntent=/(show|find|search|looking for|buy|phone|laptop|watch|cream|cloth|shoe|sneaker|appliance|accessor|restaurant|food|hotel|vehicle|motor|model|specification|specs|20\d\d|19\d\d)/.test(q);
   if(productIntent){
     const results=chatProductSearch(q);
@@ -2284,9 +2244,9 @@ function chatReply(raw){
     }
   }
   if(/(mobile money|momo|mtn|telecel|airteltigo)/.test(q))
-    return {text:"📱 Mobile Money: add items to cart, go to Checkout, choose Mobile Money, select MTN, Telecel or AirtelTigo, enter your MoMo number, and complete the Paystack prompt on your phone. Never share your MoMo PIN with anyone."};
+    return {text:"📱 Mobile Money payment: at Checkout choose Mobile Money, select MTN, Telecel (Vodafone) or AirtelTigo and enter your MoMo number. Your network provider then sends an approval prompt / OTP to your phone — approve within about 3 minutes with the OTP and your MoMo PIN, only on the provider prompt. 🔐 Never share your OTP or MoMo PIN with LUXE & TECH or anyone; we will never ask for it."};
   if(/(atm|card|visa|mastercard|debit|credit)/.test(q))
-    return {text:"💳 ATM / debit / credit card: at Checkout choose ATM Card and pay securely through Paystack. LUXE & TECH never asks for your card PIN."};
+    return {text:"💳 ATM / debit / credit card: at Checkout choose ATM Card and pay securely through Paystack. Your bank may send an OTP or open a 3-D Secure page for you to approve the payment — enter the code only on the Paystack / bank screen. 🔐 Never share your bank OTP or card PIN with LUXE & TECH or anyone."};
   if(/(pay.*delivery|payment on delivery|cash on delivery|cod)/.test(q))
     return {text:"🚚 Payment on Delivery: choose it at Checkout, confirm your phone and address, and pay cash or Mobile Money when your order arrives. We will call or WhatsApp to confirm first."};
   if(/(how.*order|place.*order|checkout|buy)/.test(q))
@@ -2296,11 +2256,13 @@ function chatReply(raw){
   if(/(outside ghana|import|international product|abroad)/.test(q))
     return {text:"🌍 Products from outside Ghana are labelled “Outside Ghana” with their origin country and delivery estimate. Prices may be in USD. For international help, WhatsApp +971589160551.",html:contactHtml};
   if(/(open.*shop|sell|seller|restaurant|hotel|business|apply|approval|approve)/.test(q))
-    return {text:"🏬 Restaurants, hotels and shops can tap “Open a Shop”, sign in, and submit their business details. The admin approves every shop and every product before it goes public. After approval, sellers submit products from their dashboard for admin approval."};
+    return {text:"🏬 Restaurants, hotels and shops can tap “Open a Shop”, sign in with a verified account (email link or mobile OTP), and submit their business details. The admin approves every shop and every product before it goes public. After approval, sellers submit products from their dashboard for admin approval."};
+  if(/(otp|verif|verification|verify my|security code|sms code)/.test(q))
+    return {text:"🔐 Account verification: mobile-number sign-in sends an SMS OTP code. Email accounts get a verification link by email when they sign up. To check or finish verification, tap your name/avatar → Profile Settings → Account Security: resend the email link, tap “I've Verified”, or verify your mobile number with an OTP. A verified account is needed to pay online, open a shop, or submit seller products; payment on delivery works without it. Note: payment approval is separate — Mobile Money approval OTP/PIN comes from MTN/Telecel/AirtelTigo on your phone, and card approval OTP/3-D Secure comes from your bank. Never share those codes with anyone."};
   if(/(password|reset|forgot)/.test(q))
     return {text:"🔐 Password reset: tap Sign In → Email → enter your email → Forgot / Reset Password. If you use mobile-number sign-in, you log in with an OTP code and do not need a password."};
   if(/(account|profile|sign in|login|log in|otp|mobile number|avatar|address|background|colour|color|liked|wishlist)/.test(q))
-    return {text:"👤 Your profile: tap your avatar/name at the top. You can sign in with mobile number OTP or email, change your name and phone, choose an emoji or photo avatar, change background colour, save home addresses, see Liked Products and your Cart, and reset your email password."};
+    return {text:"👤 Your profile: tap your avatar/name at the top. You can sign in with mobile number OTP or email, verify your email link or mobile OTP under Account Security, change your name and phone, choose an emoji or photo avatar, change background colour, save home addresses, see Liked Products and your Cart, and reset your email password."};
   if(/(contact|whatsapp|email|phone number|call|support|help)/.test(q))
     return {text:"You can reach LUXE & TECH here:\n✉️ luxeandtechwa26@gmail.com\n🇬🇭 Ghana WhatsApp: +233504223156\n🌍 International WhatsApp: +971589160551",html:contactHtml};
   if(/(price|cost|how much)/.test(q))
@@ -2318,7 +2280,10 @@ window.showPolicy = kind=>{
   const text={
     delivery:`<p>Delivery areas, fees and times are shown on each product and confirmed at checkout. Upper West deliveries are arranged with the seller; outside-Ghana items include an import/delivery estimate on the product page.</p>`,
     returns:`<p>If an item arrives damaged or different from its description, contact us promptly with photos. Refunds or replacements are reviewed case by case with the seller, and approved refunds are sent to the original payment method where possible.</p>`,
-    payments:`<p>We accept Mobile Money (MTN, Telecel, AirtelTigo), ATM/debit/credit card via Paystack, and payment on delivery. Never share your MoMo PIN or card PIN with anyone — LUXE &amp; TECH will never ask for it.</p>`,
+    payments:`<p>We accept Mobile Money (MTN, Telecel/Vodafone, AirtelTigo), ATM/debit/credit card via Paystack, and payment on delivery.</p>
+      <p><b>Mobile Money approval:</b> your network provider sends an approval prompt / OTP to your phone. Approve within about 3 minutes with the OTP and your MoMo PIN, only on the provider prompt / Paystack screen.</p>
+      <p><b>Card approval:</b> your bank may send an OTP or open a 3-D Secure page for you to approve the payment.</p>
+      <p>🔐 <b>Never share your OTP, MoMo PIN or card PIN with LUXE &amp; TECH or anyone else.</b> We will never call or message you asking for a code. Orders are dispatched after payment is verified with Paystack.</p>`,
     contact:`<p>${esc(contact)}</p>${whatsappChoiceHtml()}<p class="mt">For shop applications, use “Open a Shop”. For order questions, have your order ID and phone number ready.</p>`
   }[kind];
   openModal({delivery:"Delivery Information",returns:"Returns & Refunds",payments:"Payments",contact:"Contact Us"}[kind],text);
