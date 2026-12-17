@@ -432,6 +432,64 @@ footer button .ic{color:var(--gold2)}
   .brand-card{flex-basis:84px;width:84px}
   .brand-strip-head h3{font-size:16px}
 }
+
+/* Premium My Profile */
+.prof-hero{position:relative;border-radius:22px;overflow:hidden;margin:-4px 0 14px;color:#fff;background:radial-gradient(420px 200px at 88% -30%,rgba(34,211,238,.45),transparent 60%),radial-gradient(380px 200px at 0% 120%,rgba(242,201,76,.35),transparent 60%),linear-gradient(130deg,#070d20,#141b3d 45%,#2b1b4d 75%,#083344);border:1px solid rgba(242,201,76,.35);box-shadow:0 18px 40px rgba(7,13,32,.35)}
+.prof-hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 2px,transparent 2px 16px);pointer-events:none}
+.prof-hero::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.14) 50%,transparent 58%);animation:profShine 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes profShine{0%,55%{transform:translateX(-55%)}85%,100%{transform:translateX(55%)}}
+.prof-cover{position:relative;z-index:1;padding:18px 18px 0;display:flex;gap:14px;align-items:center}
+.prof-ava-wrap{position:relative;flex:none}
+.prof-ava{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-size:36px;font-weight:900;color:#171106;background:linear-gradient(145deg,#f2c94c,#d4a017);border:3px solid #f2c94c;box-shadow:0 0 0 4px rgba(242,201,76,.25),0 12px 28px rgba(0,0,0,.45);overflow:hidden}
+.prof-ava img{width:100%;height:100%;object-fit:cover}
+.prof-tick{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#16a34a;color:#fff;display:grid;place-items:center;border:2.5px solid #0b1020}
+.prof-tick svg{width:14px;height:14px}
+.prof-id{min-width:0;flex:1}
+.prof-id h3{margin:0;font-size:23px;font-weight:900;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prof-pills{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.prof-role{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#d4a017,#f2c94c);color:#171106;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:900}
+.prof-role .ic svg{width:12px;height:12px}
+.prof-verified{display:inline-flex;align-items:center;gap:5px;background:rgba(22,163,74,.22);color:#86efac;border:1px solid rgba(74,222,128,.5);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:900}
+.prof-unverified{background:rgba(245,158,11,.18);color:#fcd34d;border-color:rgba(252,211,77,.5)}
+.prof-line{display:flex;align-items:center;gap:7px;color:#dbeafe;font-size:13px;margin:3px 0;word-break:break-all}
+.prof-line .ic{color:#67e8f9;flex:none}.prof-line .ic svg{width:15px;height:15px}
+.prof-actions{position:relative;z-index:1;display:flex;gap:9px;padding:14px 18px 4px;flex-wrap:wrap}
+.prof-btn{min-height:44px;border-radius:999px;padding:10px 18px;font-weight:900;font-size:13.5px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:inherit}
+.prof-btn .ic svg{width:17px;height:17px}
+.prof-btn.dash{flex:1;justify-content:center;background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;border:0;box-shadow:0 10px 24px rgba(37,99,235,.45)}
+.prof-btn.out{background:rgba(239,68,68,.08);color:#fca5a5;border:1.5px solid rgba(248,113,113,.55)}
+.prof-stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:12px 18px 18px}
+.prof-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 6px;text-align:center;color:#fff;cursor:pointer;font-family:inherit;min-height:62px}
+.prof-stat b{display:block;font-size:20px;font-weight:900;color:#f2c94c;line-height:1.1}
+.prof-stat span{font-size:11px;font-weight:800;color:#cbd5e1;display:inline-flex;gap:4px;align-items:center}
+.prof-stat .ic svg{width:12px;height:12px}
+.prof-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.prof-tabs::-webkit-scrollbar{display:none}
+.prof-tab{flex:1 0 auto;min-height:46px;display:inline-flex;align-items:center;gap:7px;justify-content:center;border:1.5px solid #d5dbe8;background:#f8fafc;color:#0b1020;border-radius:999px;padding:10px 15px;font-weight:850;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.prof-tab .ic svg{width:16px;height:16px}
+.prof-tab.active{background:linear-gradient(135deg,#0b1020,#1e2a52);color:#f2c94c;border-color:#d4a017;box-shadow:0 8px 20px rgba(11,16,32,.3)}
+.verify-card{border:1.5px solid #e2e8f0;border-radius:20px;padding:17px;background:linear-gradient(160deg,#ffffff,#f8fafc);box-shadow:0 10px 26px rgba(15,23,42,.07)}
+.verify-head{display:flex;align-items:center;gap:11px;margin-bottom:6px}
+.verify-orb{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;background:linear-gradient(145deg,#0b1020,#1e2a52);color:#f2c94c;box-shadow:0 8px 18px rgba(11,16,32,.3)}
+.verify-orb .ic svg{width:22px;height:22px}
+.verify-head h4{margin:0;font-size:16.5px;color:#0b1020}
+.verify-head p{margin:2px 0 0;font-size:12px;color:#64748b}
+.verify-bar{height:9px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin:10px 0 13px}
+.verify-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#d4a017,#22c55e);transition:width .5s ease}
+.verify-row{display:flex;align-items:center;gap:10px;border:1px solid #e4e7f0;border-radius:15px;padding:11px 13px;margin-bottom:9px;background:#fff}
+.verify-row .v-ic{width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center;background:#eff6ff;color:#2456d6}
+.verify-row .v-ic svg{width:18px;height:18px}
+.verify-row .v-main{flex:1;min-width:0}
+.verify-row b{display:block;font-size:13.5px;color:#0b1020;word-break:break-all}
+.verify-row small{color:#64748b;font-size:12px}
+.v-status{flex:none;display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:900}
+.v-status.ok{background:#dcfce7;color:#065f46}.v-status.wait{background:#fef3c7;color:#92400e}
+.v-status .ic svg{width:12px;height:12px}
+.verify-note{display:flex;gap:8px;align-items:flex-start;background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:13px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin-top:11px}
+.verify-note .ic{flex:none;margin-top:1px}.verify-note .ic svg{width:15px;height:15px}
+.verify-card .btn.gold{min-height:46px;width:100%;justify-content:center;font-size:14px;box-shadow:0 10px 22px rgba(212,160,23,.35)}
+@media(max-width:560px){.prof-cover{padding:15px 14px 0;gap:12px}.prof-ava{width:66px;height:66px;font-size:30px}.prof-id h3{font-size:20px}.prof-actions,.prof-stats{padding-left:14px;padding-right:14px}.prof-line{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.prof-hero::after{animation:none}.verify-bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -1416,22 +1474,41 @@ window.openProfile=tab=>{
   if(!state.user){openAccount();return;}
   profileTab=tab||"settings";
   const p=state.profile||{}, u=state.user;
-  const tabs=[["settings","⚙️ Security & Profile"],["addresses","🏠 Addresses"],["orders","📦 My Orders"],["liked","♥ Liked"]];
+  const tabs=[["settings","shield","Security"],["addresses","pin","Addresses"],["orders","box","My Orders"],["liked","heart","Liked"]];
+  const cleanRole={admin:"Owner / Admin",manager:"Manager",product_editor:"Product Editor",order_manager:"Order Manager",support:"Support",seller:"Seller",customer:"Customer"}[myRole()]||"Customer";
+  const avaUrl=p.avatarUrl||u.photoURL||"", avaEmoji=p.avatarEmoji||"";
+  const avaInner=avaUrl?`<img src="${esc(avaUrl)}" alt="">`:esc(avaEmoji||(p.displayName||u.email||"U").trim()[0].toUpperCase());
+  const verified=isVerifiedAccount(u);
+  const cartQty=state.cart.reduce((a,i)=>a+(i.qty||1),0);
+  const hero=`<div class="prof-hero"><div class="prof-cover">
+      <div class="prof-ava-wrap"><span class="prof-ava">${avaInner}</span>${verified?`<span class="prof-tick" title="Verified account">${icon("check")}</span>`:""}</div>
+      <div class="prof-id"><h3>${esc(p.displayName||"Customer")}</h3>
+        <div class="prof-pills"><span class="prof-role">${icon("gem")}${cleanRole}</span>${verified?`<span class="prof-verified">${icon("shield")}Verified</span>`:`<span class="prof-verified prof-unverified">${icon("shield")}Unverified</span>`}</div>
+        <p class="prof-line">${MAIL_ICON}<span>${esc(u.email||"Phone account")}</span></p>
+        <p class="prof-line">${icon("phone")}<span>${esc(u.phoneNumber||p.contactPhone||"No phone saved")}</span></p>
+      </div></div>
+    <div class="prof-actions"><button class="prof-btn dash" onclick="openDashboard()">${icon("bolt")}${dashboardTitle()}</button><button class="prof-btn out" onclick="doSignOut()">Sign Out</button></div>
+    <div class="prof-stats">
+      <button class="prof-stat" onclick="openProfile('liked')"><b>${state.wishlist.length}</b><span>${icon("heart")}Liked</span></button>
+      <button class="prof-stat" onclick="closeModal();openCart()"><b>${cartQty}</b><span>${icon("cart")}In Cart</span></button>
+      <button class="prof-stat" onclick="openProfile('addresses')"><b>${(p.addresses||[]).length}</b><span>${icon("pin")}Addresses</span></button>
+    </div></div>`;
   let body="";
   if(profileTab==="settings"){
-    body=`<div class="profile-head"><span class="avatar large">${esc((p.displayName||"U")[0].toUpperCase())}</span>
-      <div><h3 style="margin:0">${esc(p.displayName||"Customer")}</h3><p class="muted" style="margin:4px 0">${esc(u.email||"Phone account")} · ${esc(u.phoneNumber||p.contactPhone||"No phone")}</p>
-      <div class="row-actions"><button class="btn small primary" onclick="openDashboard()">${dashboardTitle()}</button><button class="btn small danger" onclick="doSignOut()">Sign Out</button></div></div></div>
-      <div class="list-row"><h4>🔐 OTP &amp; Account Verification ${isVerifiedAccount(u)?'<span class="pill green">Verified ✓</span>':'<span class="pill amber">Unverified</span>'}</h4>
-        <p>${u.email?`Email: <b>${esc(u.email)}</b> (${u.emailVerified?"Verified ✓":"Not verified"})`:"No email attached"}<br>
-        Mobile OTP: ${u.phoneNumber?`<b>${esc(u.phoneNumber)}</b> (Verified ✓)`:`Not verified yet`}</p>
+    const pct=(u.emailVerified?50:0)+(u.phoneNumber?50:0);
+    body=`<div class="verify-card">
+      <div class="verify-head"><span class="verify-orb">${icon("shield")}</span><div><h4>OTP &amp; Account Verification</h4><p>${verified?"Your account is verified and ready to shop &amp; sell.":"Verify email or mobile to pay online and open a shop."}</p></div></div>
+      <div class="verify-bar" aria-label="Verification progress ${pct}%"><i style="width:${pct}%"></i></div>
+      <div class="verify-row"><span class="v-ic">${icon("mail")}</span><div class="v-main"><b>${esc(u.email||"No email attached")}</b><small>Email verification</small></div>${u.emailVerified?`<span class="v-status ok">${icon("check")}Verified</span>`:`<span class="v-status wait">Not verified</span>`}</div>
+      <div class="verify-row"><span class="v-ic">${icon("smartphone")}</span><div class="v-main"><b>${esc(u.phoneNumber||p.contactPhone||"No mobile yet")}</b><small>Mobile SMS OTP</small></div>${u.phoneNumber?`<span class="v-status ok">${icon("check")}Verified</span>`:`<span class="v-status wait">Not verified yet</span>`}</div>
         ${u.email&&!u.emailVerified?`<div class="row-actions"><button class="btn small primary" onclick="resendVerifyEmail()">Resend Email Link</button><button class="btn small" onclick="refreshVerify()">I've Verified — Refresh</button></div>`:""}
         ${!u.phoneNumber?`<form id="verifyPhoneForm" class="form-grid mt">
           <div class="field full"><label>Verify mobile number with SMS OTP</label><div class="phone-combo">${countrySelectHtml("vPhoneDial","+233")}<input id="vPhoneLocal" type="tel" placeholder="504223156"></div></div>
           <div class="full" id="verifyRecaptchaBox"></div>
-          <div class="full"><button class="btn small gold" type="submit">Send SMS OTP</button></div>
+          <div class="full"><button class="btn small gold" type="submit">${icon("smartphone")}Send SMS OTP</button></div>
         </form>
-        <form id="verifyPhoneOtpForm" class="form-grid hide mt">${field("6-digit OTP",`<input id="vPhoneOtp" inputmode="numeric" maxlength="6" placeholder="123456">`,true)}<div class="full"><button class="btn small primary" type="submit">Confirm OTP</button></div></form>`:""}
+        <form id="verifyPhoneOtpForm" class="form-grid hide mt">${field("6-digit OTP",`<input id="vPhoneOtp" inputmode="numeric" maxlength="6" placeholder="123456">`,true)}<div class="full"><button class="btn small primary" type="submit">Confirm OTP</button></div></form>
+        <div class="verify-note">${icon("shield")}<span>Email verification alone is enough to shop and sell. SMS OTP needs billing enabled on Firebase, so if sending fails, you can safely continue with your verified email.</span></div>`:""}
       </div>`;
   } else if(profileTab==="addresses"){
     const addrs=p.addresses||[];
@@ -1441,7 +1518,7 @@ window.openProfile=tab=>{
   } else {
     body=`<div class="empty"><h3>Liked Products</h3><p><button class="btn primary" onclick="closeModal();openWishlist()">Open Liked Drawer</button></p></div>`;
   }
-  openModal("My Profile",`<div class="tabs">${tabs.map(([id,l])=>`<button class="tab ${profileTab===id?"active":""}" onclick="openProfile('${id}')">${l}</button>`).join("")}</div>${body}`,true);
+  openModal("My Profile",`${hero}<div class="prof-tabs">${tabs.map(([id,ic,l])=>`<button class="prof-tab ${profileTab===id?"active":""}" aria-pressed="${profileTab===id}" onclick="openProfile('${id}')">${icon(ic)}${l}</button>`).join("")}</div>${body}`,true);
   if(profileTab==="settings"&&$("verifyPhoneForm")){
     $("verifyPhoneForm").onsubmit=async e=>{
       e.preventDefault(); const ph=combinePhone("vPhoneDial","vPhoneLocal");
