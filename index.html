@@ -490,6 +490,53 @@ footer button .ic{color:var(--gold2)}
 .verify-card .btn.gold{min-height:46px;width:100%;justify-content:center;font-size:14px;box-shadow:0 10px 22px rgba(212,160,23,.35)}
 @media(max-width:560px){.prof-cover{padding:15px 14px 0;gap:12px}.prof-ava{width:66px;height:66px;font-size:30px}.prof-id h3{font-size:20px}.prof-actions,.prof-stats{padding-left:14px;padding-right:14px}.prof-line{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.prof-hero::after{animation:none}.verify-bar i{transition:none}}
+
+/* Profile picture picker + contact permissions */
+.prof-ava-btn{position:relative;border:0;background:none;padding:0;cursor:pointer;border-radius:50%;min-width:44px;min-height:44px;font-family:inherit}
+.prof-ava-btn:focus-visible{outline:3px solid #67e8f9;outline-offset:3px}
+.prof-ava-edit{position:absolute;right:-3px;top:-3px;width:28px;height:28px;border-radius:50%;background:linear-gradient(145deg,#f2c94c,#d4a017);color:#171106;display:grid;place-items:center;border:2.5px solid #0b1020;box-shadow:0 6px 14px rgba(0,0,0,.4);z-index:2}
+.prof-ava-edit .ic svg{width:14px;height:14px}
+.prof-change-photo{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:#f2c94c;font-weight:850;font-size:12.5px;cursor:pointer;padding:6px 2px;min-height:32px;font-family:inherit}
+.prof-change-photo .ic svg{width:14px;height:14px}
+a.prof-line{text-decoration:none;min-height:28px}
+a.prof-line:hover span{text-decoration:underline}
+.ava-picker-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.ava-picker-current{width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;font-size:30px;font-weight:900;color:#171106;background:linear-gradient(145deg,#f2c94c,#d4a017);border:3px solid #f2c94c}
+.ava-picker-current img{width:100%;height:100%;object-fit:cover}
+.ava-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.ava-actions .btn{min-height:48px;justify-content:center}
+.ava-actions .btn.wide{grid-column:1/-1}
+.ava-stage:empty{display:none}
+.ava-stage{border:1.5px dashed #cbd5e1;border-radius:18px;padding:14px;margin-bottom:14px;text-align:center;background:#f8fafc}
+.ava-stage video{width:min(320px,100%);aspect-ratio:1;object-fit:cover;border-radius:16px;background:#0b1020;transform:scaleX(-1)}
+.ava-stage img.preview{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid #f2c94c}
+.ava-stage .row-actions{justify-content:center;margin-top:11px}
+.ava-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 16px}
+.ava-tile{border:3px solid transparent;border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden;aspect-ratio:1;min-height:56px;transition:transform .15s ease,border-color .15s ease}
+.ava-tile img{width:100%;height:100%;display:block;object-fit:cover}
+.ava-tile:hover{transform:scale(1.05)}
+.ava-tile.selected{border-color:#d4a017;box-shadow:0 0 0 3px rgba(242,201,76,.45)}
+.ava-tile:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.perm-card{border:1.5px solid #e2e8f0;border-radius:20px;padding:17px;background:linear-gradient(160deg,#ffffff,#f8fafc);box-shadow:0 10px 26px rgba(15,23,42,.07);margin-top:14px}
+.perm-row{display:flex;align-items:center;gap:11px;border:1px solid #e4e7f0;border-radius:15px;padding:11px 13px;margin-bottom:9px;background:#fff}
+.perm-row .v-ic{width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center;background:#fff7e0;color:#b45309}
+.perm-row .v-ic svg{width:18px;height:18px}
+.perm-row .v-main{flex:1;min-width:0}
+.perm-row b{display:block;font-size:13.5px;color:#0b1020}
+.perm-row small{color:#64748b;font-size:12px;line-height:1.4;display:block}
+.switch{position:relative;flex:none;width:52px;height:30px;cursor:pointer}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.switch i{position:absolute;inset:0;border-radius:999px;background:#cbd5e1;transition:background .2s ease;pointer-events:none}
+.switch i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s ease}
+.switch input:checked + i{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.switch input:checked + i::after{transform:translateX(22px)}
+.switch input:focus-visible + i{outline:3px solid #2563eb;outline-offset:2px}
+.perm-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.perm-actions a{min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1.5px solid #d5dbe8;border-radius:14px;color:#0b1020;text-decoration:none;font-size:11.5px;font-weight:850;background:#fff;padding:7px 2px}
+.perm-actions a .ic svg{width:18px;height:18px}
+.perm-actions a:hover{border-color:#d4a017;background:#fffbeb}
+@media(max-width:560px){.ava-grid{grid-template-columns:repeat(3,1fr)}.perm-actions{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.ava-tile{transition:none}.switch i,.switch i::after{transition:none}}
 </style>
 </head>
 <body>
@@ -510,7 +557,7 @@ footer button .ic{color:var(--gold2)}
       <div class="head-actions">
         <button class="btn hdr-track" onclick="openTrackOrder()"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span> <span class="label">Track</span></button>
         <button class="btn hdr-shop" onclick="openShopApply()"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 5.5 3h13L20 7M4 7h16M4 7v13h16V7M9 20v-6h6v6"/></svg></span> <span class="label">Open Shop</span></button>
-        <button class="btn hdr-account" id="accountBtn" onclick="openAccount()"><span class="avatar" id="accountAvatar"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg></span></span><span class="label" id="accountLabel">Sign in</span></button>
+        <button class="btn hdr-account" id="accountBtn" onclick="accountBtnClick(event)" aria-label="Account - tap your picture to change it"><span class="avatar" id="accountAvatar"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg></span></span><span class="label" id="accountLabel">Sign in</span></button>
         <button class="btn hdr-liked" onclick="openWishlist()" aria-label="Liked products"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></span> <span class="badge" id="wishCount">0</span></button>
         <button class="btn gold hdr-cart" onclick="openCart()"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h15l-1.5 12h-12L6 8Z"/><path d="M6 8 5 3H2M9 8V6a3 3 0 0 1 6 0v2"/></svg></span> <span class="label">Cart</span> <span class="badge" id="cartCount">0</span></button>
       </div>
@@ -926,7 +973,12 @@ const ICON_PATHS={
   car:'<path d="M4 16 5.5 9A2 2 0 0 1 7.5 7.5h9A2 2 0 0 1 18.5 9L20 16M3 16h18v4h-2.5M3 20h2.5"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>',
   recycle:'<path d="M7 19a4 4 0 0 1-3.3-5.4L7 8m10 8a4 4 0 0 1-3.4 5.4H9m2-17.4A4 4 0 0 1 16.4 6L19 11"/><path d="M7 8 4.5 5.5M7 8l.5-3.5M19 11l3-.5M19 11l-1 3M9 21.4 7.5 19M9 21.4l2.5-.4"/>',
   baby:'<circle cx="12" cy="8" r="4"/><path d="M12 4c.5-1.5 2-2 3-1.5M5 21c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/>',
-  gem:'<path d="M6 3h12l3 5-9 13L3 8Z"/><path d="M3 8h18M9.5 3 12 8l2.5-5M12 8v13"/>'
+  gem:'<path d="M6 3h12l3 5-9 13L3 8Z"/><path d="M3 8h18M9.5 3 12 8l2.5-5M12 8v13"/>',
+  camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+  message:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  trash:'<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>'
 };
 const icon=(name,cls="")=>`<span class="ic ${cls}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[name]||ICON_PATHS.bag}</svg></span>`;
 const MAIL_ICON=`<span class="ic mail-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M2 6.5A2.5 2.5 0 0 1 4.5 4H6v13H4a2 2 0 0 1-2-2Z"/><path fill="#34A853" d="M22 6.5A2.5 2.5 0 0 0 19.5 4H18v13h2a2 2 0 0 0 2-2Z"/><path fill="#FBBC04" d="M18 6.4 12 10.6 6 6.4V17.6h2.2V10.2L12 13l3.8-2.8v7.4H18Z"/><path fill="#EA4335" d="M6 4.6 12 9l6-4.4V7l-6 4.4L6 7Z"/></svg></span>`;
@@ -1025,8 +1077,9 @@ function renderCounts(){
   document.querySelectorAll(".wish-badge").forEach(el=>el.textContent=state.wishlist.length);
   const el=$("accountAvatar");
   if(el){
-    const url=state.profile?.avatarUrl||state.user?.photoURL||"";
-    const em=state.profile?.avatarEmoji||"";
+    const _ca=(typeof currentAvatar==="function")?currentAvatar():{url:"",emoji:""};
+    const url=_ca.url;
+    const em=_ca.emoji;
     const nm=state.profile?.displayName||state.user?.displayName||state.user?.email||state.user?.phoneNumber||"";
     el.innerHTML=url?`<img src="${esc(url)}" alt="">`:(em||nm?esc(em||nm.trim()[0].toUpperCase()):icon("user"));
   }
@@ -1203,8 +1256,8 @@ function renderShops(){
 }
 window.openShop=id=>{const s=state.shops.find(x=>x.id===id);if(!s)return;state.activeBrand="";updateBrandStrip();state.activeShopId=id;$("catalogTitle").textContent=s.name;renderProducts();$("shopSection").scrollIntoView({behavior:"smooth"});};
 
-function openModal(title,html,wide=false){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalBox").className="modal"+(wide?" wide":"");$("modalWrap").classList.add("open");}
-window.closeModal=()=>$("modalWrap").classList.remove("open");
+function openModal(title,html,wide=false){if(window.stopAvatarCamera)window.stopAvatarCamera();$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalBox").className="modal"+(wide?" wide":"");$("modalWrap").classList.add("open");}
+window.closeModal=()=>{if(window.stopAvatarCamera)window.stopAvatarCamera();$("modalWrap").classList.remove("open");};
 window.closeDrawers=()=>{$("cartDrawer").classList.remove("open");$("wishDrawer").classList.remove("open");};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeDrawers();}});
 
@@ -1374,11 +1427,11 @@ window.openAccount=()=>{
       <button class="btn ${authTab==="email"?"primary":""}" onclick="setAuthTab('email')">${MAIL_ICON} Email</button>
     </div>
     ${authTab==="phone"?`
-    <p class="muted">Scroll to select your country code and enter your mobile number (example: <b>🇬🇭 +233 504223156</b>). We will send a 6-digit SMS OTP code to verify you.</p>
+    <p class="muted">Scroll to select your country code and enter your mobile number (example: <b>🇬🇭 +233 500000000</b>). We will send a 6-digit SMS OTP code to verify you.</p>
     <form id="phoneAuthForm" class="form-grid">
       ${field("Full name (new accounts)",`<input id="phoneName" placeholder="Your full name">`,true)}
       <div class="field full"><label>Country &amp; mobile number *</label>
-        <div class="phone-combo">${countrySelectHtml("phoneDial","+233")}<input id="phoneLocal" type="tel" required inputmode="tel" placeholder="504223156"></div>
+        <div class="phone-combo">${countrySelectHtml("phoneDial","+233")}<input id="phoneLocal" type="tel" required inputmode="tel" placeholder="500000000"></div>
       </div>
       <div class="full" id="recaptchaBox"></div>
       <div class="full row-actions"><button class="btn primary" type="submit" id="sendOtpBtn">Send 6-Digit OTP</button></div>
@@ -1419,7 +1472,7 @@ window.openAccount=()=>{
 window.sendPhoneOtp=async e=>{
   if(e) e.preventDefault();
   const phone=combinePhone("phoneDial","phoneLocal");
-  if(!validE164(phone)){toast("Select your country and enter a valid phone number (e.g. 504223156).");return;}
+  if(!validE164(phone)){toast("Select your country and enter a valid phone number (e.g. 500000000).");return;}
   if(_otpBusy["recaptchaBox"])return;
   const btn=$("sendOtpBtn"); if(btn){btn.disabled=true;btn.textContent="Sending OTP...";}
   try{
@@ -1468,6 +1521,192 @@ function friendlyError(e){
   return "Error: "+(e?.message||"Please try again.");
 }
 
+
+/* Profile picture: anime avatars, upload, camera + contact permissions */
+const ANIME_AVATARS=[
+ {bg:["#1e1b4b","#0ea5e9"],skin:"#ffe4cc",hair:"#f2c94c",style:"long",shirt:"#1e293b",acc:"star",eye:"#7c2d12"},
+ {bg:["#312e81","#db2777"],skin:"#f5c99b",hair:"#111827",style:"spiky",shirt:"#7c3aed",acc:"none",eye:"#111827"},
+ {bg:["#064e3b","#22c55e"],skin:"#8d5524",hair:"#000000",style:"puffs",shirt:"#f59e0b",acc:"earrings",eye:"#1f2937"},
+ {bg:["#7f1d1d","#f97316"],skin:"#ffdbac",hair:"#dc2626",style:"bob",shirt:"#111827",acc:"glasses",eye:"#065f46"},
+ {bg:["#0f172a","#6366f1"],skin:"#c68642",hair:"#38bdf8",style:"mohawk",shirt:"#0ea5e9",acc:"none",eye:"#312e81"},
+ {bg:["#581c87","#ec4899"],skin:"#ffe4cc",hair:"#ec4899",style:"twintails",shirt:"#312e81",acc:"star",eye:"#831843"},
+ {bg:["#134e4a","#2dd4bf"],skin:"#6b4423",hair:"#f8fafc",style:"cap",shirt:"#dc2626",acc:"cap",eye:"#111827"},
+ {bg:["#451a03","#d97706"],skin:"#f1c27d",hair:"#78350f",style:"ponytail",shirt:"#065f46",acc:"earrings",eye:"#451a03"},
+ {bg:["#172554","#2563eb"],skin:"#ffdbac",hair:"#1d4ed8",style:"spiky",shirt:"#f8fafc",acc:"headband",eye:"#1e3a8a"},
+ {bg:["#3b0764","#a855f7"],skin:"#a0662c",hair:"#111827",style:"long",shirt:"#db2777",acc:"glasses",eye:"#3b0764"},
+ {bg:["#052e16","#84cc16"],skin:"#ffe4cc",hair:"#65a30d",style:"bob",shirt:"#fef3c7",acc:"none",eye:"#365314"},
+ {bg:["#500724","#f43f5e"],skin:"#8d5524",hair:"#fda4af",style:"puffs",shirt:"#1e1b4b",acc:"star",eye:"#500724"}
+];
+function animeHairSvg(a){
+  const h=a.hair;
+  if(a.style==="spiky")return `<path d="M28 62 L24 30 L40 44 L46 18 L58 38 L70 14 L78 38 L94 22 L92 48 L104 38 L96 66 C84 50 72 44 60 44 C46 44 36 50 28 62Z" fill="${h}"/>`;
+  if(a.style==="bob")return `<path d="M26 96 C20 46 34 20 60 20 C86 20 100 46 94 96 L80 96 C84 66 82 46 60 44 C38 46 36 66 40 96Z" fill="${h}"/><path d="M34 48 C42 30 54 28 60 34 C66 28 80 30 86 48 C76 40 68 40 60 46 C52 40 42 40 34 48Z" fill="${h}"/>`;
+  if(a.style==="ponytail")return `<path d="M88 34 C104 44 106 76 96 104 L82 100 C90 76 88 52 80 40Z" fill="${h}"/><path d="M28 58 C28 30 44 20 60 20 C76 20 92 30 92 58 C80 44 70 42 60 46 C48 42 38 46 28 58Z" fill="${h}"/><circle cx="86" cy="36" r="7" fill="#f2c94c"/>`;
+  if(a.style==="twintails")return `<path d="M30 40 C12 52 12 88 24 108 L38 102 C30 80 32 56 40 44Z" fill="${h}"/><path d="M90 40 C108 52 108 88 96 108 L82 102 C90 80 88 56 80 44Z" fill="${h}"/><path d="M28 58 C28 30 44 20 60 20 C76 20 92 30 92 58 C80 44 70 42 60 46 C48 42 38 46 28 58Z" fill="${h}"/><circle cx="32" cy="40" r="6" fill="#f2c94c"/><circle cx="88" cy="40" r="6" fill="#f2c94c"/>`;
+  if(a.style==="puffs")return `<circle cx="34" cy="34" r="17" fill="${h}"/><circle cx="60" cy="24" r="19" fill="${h}"/><circle cx="86" cy="34" r="17" fill="${h}"/><path d="M30 54 C36 36 48 32 60 36 C72 32 84 36 90 54 C78 44 68 44 60 48 C52 44 40 44 30 54Z" fill="${h}"/>`;
+  if(a.style==="mohawk")return `<path d="M48 44 C46 22 54 8 62 6 C72 10 74 28 70 44 C64 38 54 38 48 44Z" fill="${h}"/><path d="M30 54 C34 38 46 32 60 34 C74 32 86 38 90 54 C78 44 68 44 60 48 C52 44 40 44 30 54Z" fill="#111827" opacity="0.85"/>`;
+  if(a.style==="cap")return `<path d="M28 52 C30 30 44 22 60 22 C76 22 90 30 92 52 L28 52Z" fill="#dc2626"/><path d="M22 52 L98 52 L104 60 L16 60Z" fill="#991b1b"/><circle cx="60" cy="24" r="5" fill="#f2c94c"/>`;
+  return `<path d="M24 104 C20 48 34 18 60 18 C86 18 100 48 96 104 L82 104 C86 70 84 48 60 46 C36 48 34 70 38 104Z" fill="${h}"/><path d="M32 50 C40 30 52 28 60 34 C68 28 82 30 88 50 C78 41 68 41 60 47 C52 41 40 41 32 50Z" fill="${h}"/>`;
+}
+function animeAvatarSvg(i){
+  const a=ANIME_AVATARS[i%ANIME_AVATARS.length];
+  const acc=a.acc==="glasses"?`<g fill="none" stroke="#0f172a" stroke-width="3"><circle cx="46" cy="66" r="11"/><circle cx="74" cy="66" r="11"/><path d="M57 66h6M35 62l-8-3M85 62l8-3"/></g>`
+    :a.acc==="star"?`<path d="M88 40l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L79.4 46.4l6-.8Z" fill="#f2c94c" stroke="#d4a017"/>`
+    :a.acc==="earrings"?`<circle cx="31" cy="76" r="4" fill="#f2c94c"/><circle cx="89" cy="76" r="4" fill="#f2c94c"/>`
+    :a.acc==="headband"?`<path d="M30 50 C40 34 80 34 90 50 L90 58 C76 46 44 46 30 58Z" fill="#f2c94c"/>`:"";
+  return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anime avatar ${i+1}"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a.bg[0]}"/><stop offset="1" stop-color="${a.bg[1]}"/></linearGradient></defs><rect width="120" height="120" fill="url(#g${i})"/><circle cx="60" cy="58" r="46" fill="#ffffff" opacity="0.14"/><path d="M18 120 C22 94 38 86 60 86 C82 86 98 94 102 120Z" fill="${a.shirt}"/><path d="M48 88 L60 102 L72 88 L66 86 L60 94 L54 86Z" fill="#f2c94c"/><rect x="52" y="76" width="16" height="16" rx="6" fill="${a.skin}"/><ellipse cx="32" cy="66" rx="6" ry="9" fill="${a.skin}"/><ellipse cx="88" cy="66" rx="6" ry="9" fill="${a.skin}"/><ellipse cx="60" cy="62" rx="29" ry="31" fill="${a.skin}"/>${animeHairSvg(a)}<path d="M38 58 Q46 54 53 58M67 58 Q74 54 82 58" fill="none" stroke="#3f2a1d" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="46" cy="67" rx="5.6" ry="7.6" fill="${a.eye}"/><ellipse cx="74" cy="67" rx="5.6" ry="7.6" fill="${a.eye}"/><circle cx="48" cy="64" r="2.2" fill="#fff"/><circle cx="76" cy="64" r="2.2" fill="#fff"/><circle cx="44.5" cy="70" r="1.1" fill="#f2c94c"/><circle cx="72.5" cy="70" r="1.1" fill="#f2c94c"/><path d="M60 70 q2 4-1 6" fill="none" stroke="#b07a4f" stroke-width="1.8" stroke-linecap="round"/><path d="M52 82 Q60 88 68 82" fill="none" stroke="#be3455" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="40" cy="77" rx="5" ry="2.8" fill="#fb7185" opacity="0.5"/><ellipse cx="80" cy="77" rx="5" ry="2.8" fill="#fb7185" opacity="0.5"/>${acc}</svg>`;
+}
+const animeAvatarUrl=i=>"data:image/svg+xml;utf8,"+encodeURIComponent(animeAvatarSvg(i));
+const avatarStorageKey=()=>"luxe_avatar_"+(state.user?.uid||"guest");
+const prefsStorageKey=()=>"luxe_contact_prefs_"+(state.user?.uid||"guest");
+function currentAvatar(){
+  let local={}; try{local=JSON.parse(localStorage.getItem(avatarStorageKey())||"{}");}catch(e){}
+  return {url:state.profile?.avatarUrl||local.url||state.user?.photoURL||"",emoji:state.profile?.avatarEmoji||local.emoji||""};
+}
+async function saveProfileFields(fields,okMsg){
+  if(!state.profile)state.profile={};
+  Object.assign(state.profile,fields);
+  renderCounts();
+  let cloud=true;
+  if(configured&&state.user){try{await updateDoc(doc(db,"profiles",state.user.uid),{...fields,updatedAt:serverTimestamp()});}catch(e){console.warn(e);cloud=false;}}
+  toast(cloud?okMsg:okMsg+" (saved on this device)");
+  return cloud;
+}
+async function saveAvatar(url,emoji,msg){
+  try{localStorage.setItem(avatarStorageKey(),JSON.stringify({url:url||"",emoji:emoji||""}));}catch(e){}
+  await saveProfileFields({avatarUrl:url||"",avatarEmoji:emoji||""},msg);
+  openProfile(profileTab);
+}
+window.pickAnimeAvatar=i=>{window.stopAvatarCamera();saveAvatar(animeAvatarUrl(i),"","Anime profile picture saved ✅");};
+window.pickEmojiAvatar=em=>{window.stopAvatarCamera();saveAvatar("",em,"Profile picture saved ✅");};
+window.removeAvatar=()=>{window.stopAvatarCamera();saveAvatar("","","Profile picture removed.");};
+window.accountBtnClick=e=>{
+  if(state.user&&e.target.closest&&e.target.closest("#accountAvatar")){openAvatarPicker();return;}
+  openAccount();
+};
+let _avatarStream=null,_pendingAvatar="";
+window.stopAvatarCamera=()=>{
+  if(_avatarStream){_avatarStream.getTracks().forEach(t=>t.stop());_avatarStream=null;}
+  const v=$("avatarCamVideo"); if(v)v.srcObject=null;
+};
+window.openAvatarPicker=()=>{
+  if(!state.user){openAccount();return;}
+  _pendingAvatar="";
+  const cur=currentAvatar();
+  const name=state.profile?.displayName||state.user.email||"Customer";
+  const curInner=cur.url?`<img src="${esc(cur.url)}" alt="">`:esc(cur.emoji||name.trim()[0].toUpperCase());
+  openModal("Profile Picture",`
+    <div class="ava-picker-head"><span class="ava-picker-current">${curInner}</span>
+      <div><b>${esc(name)}</b><p class="muted" style="margin:3px 0 0">Choose an anime picture, upload your own photo, or take one with your camera.</p></div></div>
+    <div class="ava-actions">
+      <button class="btn primary" onclick="document.getElementById('avatarFileInput').click()">${icon("image")}Upload Picture</button>
+      <button class="btn gold" onclick="startAvatarCamera()">${icon("camera")}Take Photo</button>
+      <button class="btn wide" onclick="removeAvatar()">${icon("trash")}Remove Picture - Use My Initial</button>
+    </div>
+    <input id="avatarFileInput" type="file" accept="image/*" class="hide" onchange="handleAvatarFile(this)">
+    <input id="avatarCamInput" type="file" accept="image/*" capture="user" class="hide" onchange="handleAvatarFile(this)">
+    <div class="ava-stage" id="avatarStage"></div>
+    <h4 style="margin:4px 0 0">Anime Pictures</h4>
+    <p class="muted" style="margin:3px 0 0">Tap one and it saves instantly.</p>
+    <div class="ava-grid">${ANIME_AVATARS.map((a,i)=>{const u=animeAvatarUrl(i);return `<button type="button" class="ava-tile ${cur.url===u?"selected":""}" aria-label="Choose anime avatar ${i+1}" aria-pressed="${cur.url===u}" onclick="pickAnimeAvatar(${i})"><img src="${u}" alt="Anime avatar ${i+1}"></button>`;}).join("")}</div>
+    <h4 style="margin:4px 0 8px">Or Pick an Emoji</h4>
+    <div class="emoji-grid">${["😀","😎","🦁","👑","⚽","🌟","🔥","💎"].map(em=>`<button type="button" class="${cur.emoji===em?"active":""}" aria-label="Choose emoji ${em}" onclick="pickEmojiAvatar('${em}')">${em}</button>`).join("")}</div>
+    <p class="mt"><button class="btn" onclick="stopAvatarCamera();openProfile('settings')">Back to My Profile</button></p>`,true);
+};
+function showAvatarPreview(dataUrl,fromCamera){
+  _pendingAvatar=dataUrl;
+  const st=$("avatarStage"); if(!st)return;
+  st.innerHTML=`<img class="preview" src="${dataUrl}" alt="Your new profile picture preview">
+    <p class="muted" style="margin:9px 0 0">Looks good? Use it as your profile picture.</p>
+    <div class="row-actions"><button class="btn gold" onclick="usePendingAvatar()">${icon("check")}Use This Photo</button>
+    ${fromCamera?`<button class="btn" onclick="startAvatarCamera()">${icon("camera")}Retake</button>`:`<button class="btn" onclick="document.getElementById('avatarFileInput').click()">${icon("image")}Choose Another</button>`}
+    <button class="btn" onclick="cancelPendingAvatar()">Cancel</button></div>`;
+  st.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+window.cancelPendingAvatar=()=>{_pendingAvatar="";const st=$("avatarStage");if(st)st.innerHTML="";};
+window.usePendingAvatar=()=>{if(!_pendingAvatar){toast("Choose or take a photo first.");return;}const u=_pendingAvatar;_pendingAvatar="";saveAvatar(u,"","Profile picture saved ✅");};
+function imageToAvatarDataUrl(source,w,h,flip){
+  const size=256,side=Math.min(w,h),sx=(w-side)/2,sy=(h-side)/2;
+  const c=document.createElement("canvas");c.width=size;c.height=size;
+  const ctx=c.getContext("2d");
+  if(flip){ctx.translate(size,0);ctx.scale(-1,1);}
+  ctx.drawImage(source,sx,sy,side,side,0,0,size,size);
+  return c.toDataURL("image/jpeg",0.85);
+}
+window.handleAvatarFile=input=>{
+  const file=input.files&&input.files[0]; input.value="";
+  if(!file)return;
+  if(!file.type.startsWith("image/")){toast("Please choose an image file.");return;}
+  if(file.size>8*1024*1024){toast("That picture is too large (max 8 MB). Please choose a smaller one.");return;}
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{try{showAvatarPreview(imageToAvatarDataUrl(img,img.naturalWidth,img.naturalHeight,false),false);}catch(e){toast("Could not read that picture. Try another one.");}URL.revokeObjectURL(url);};
+  img.onerror=()=>{URL.revokeObjectURL(url);toast("Could not read that picture. Try another one.");};
+  img.src=url;
+};
+window.startAvatarCamera=async()=>{
+  const st=$("avatarStage"); if(!st)return;
+  window.stopAvatarCamera(); _pendingAvatar="";
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    st.innerHTML=`<p class="muted" style="margin:0 0 10px">Live camera is not available in this browser. Use your phone camera instead:</p>
+      <div class="row-actions"><button class="btn gold" onclick="document.getElementById('avatarCamInput').click()">${icon("camera")}Open Phone Camera</button>
+      <button class="btn" onclick="document.getElementById('avatarFileInput').click()">${icon("image")}Upload Picture</button></div>`;
+    return;
+  }
+  st.innerHTML=`<video id="avatarCamVideo" autoplay playsinline muted aria-label="Camera preview"></video>
+    <p class="muted" style="margin:9px 0 0">Allow camera access, smile, then capture.</p>
+    <div class="row-actions"><button class="btn gold" id="avatarCaptureBtn" onclick="captureAvatarPhoto()" disabled>${icon("camera")}Capture Photo</button>
+    <button class="btn" onclick="cancelAvatarCamera()">Cancel</button></div>`;
+  try{
+    _avatarStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});
+    const v=$("avatarCamVideo"); if(!v){window.stopAvatarCamera();return;}
+    v.srcObject=_avatarStream; await v.play().catch(()=>{});
+    const b=$("avatarCaptureBtn"); if(b)b.disabled=false;
+  }catch(e){
+    console.warn(e); window.stopAvatarCamera();
+    st.innerHTML=`<p class="muted" style="margin:0 0 10px">Camera permission was not allowed, or no camera was found. You can still use your phone camera app or upload a picture:</p>
+      <div class="row-actions"><button class="btn gold" onclick="document.getElementById('avatarCamInput').click()">${icon("camera")}Open Phone Camera</button>
+      <button class="btn" onclick="document.getElementById('avatarFileInput').click()">${icon("image")}Upload Picture</button></div>`;
+  }
+};
+window.cancelAvatarCamera=()=>{window.stopAvatarCamera();const st=$("avatarStage");if(st)st.innerHTML="";};
+window.captureAvatarPhoto=()=>{
+  const v=$("avatarCamVideo");
+  if(!v||!v.videoWidth){toast("Camera is still starting - try again in a moment.");return;}
+  const dataUrl=imageToAvatarDataUrl(v,v.videoWidth,v.videoHeight,true);
+  window.stopAvatarCamera();
+  showAvatarPreview(dataUrl,true);
+};
+function getContactPrefs(){
+  let local={}; try{local=JSON.parse(localStorage.getItem(prefsStorageKey())||"{}");}catch(e){}
+  const saved={...(state.profile?.contactPrefs||{}),...local};
+  return {allowSms:!!saved.allowSms,allowEmail:!!saved.allowEmail,allowCalls:!!saved.allowCalls};
+}
+window.toggleContactPref=async(key,el)=>{
+  const prefs=getContactPrefs(); prefs[key]=!!el.checked;
+  try{localStorage.setItem(prefsStorageKey(),JSON.stringify(prefs));}catch(e){}
+  const label={allowSms:"SMS",allowEmail:"Email",allowCalls:"Calls"}[key]||key;
+  await saveProfileFields({contactPrefs:prefs},label+(el.checked?" allowed ✅":" turned off."));
+};
+function contactPermsHtml(){
+  const prefs=getContactPrefs();
+  const row=(key,ic,title,desc)=>`<div class="perm-row"><span class="v-ic">${icon(ic)}</span><div class="v-main"><b>${title}</b><small>${desc}</small></div>
+    <label class="switch" aria-label="${title}"><input type="checkbox" ${prefs[key]?"checked":""} onchange="toggleContactPref('${key}',this)"><i></i></label></div>`;
+  const gh=LUXE_CONFIG.whatsappGhana;
+  return `<div class="perm-card">
+    <div class="verify-head"><span class="verify-orb">${icon("bell")}</span><div><h4>Contact Permissions</h4><p>Choose how LUXE &amp; TECH may contact you about orders, delivery and offers.</p></div></div>
+    ${row("allowSms","message","Allow SMS","Order and delivery updates by text message to your mobile number.")}
+    ${row("allowEmail","mail","Allow Emails","Order receipts, delivery updates and occasional offers by email.")}
+    ${row("allowCalls","phone","Allow Calls","We may call you about your order or delivery when needed.")}
+    <div class="verify-note">${icon("shield")}<span>These switches save your permission choices. SMS sending itself still needs Firebase billing to be enabled, so order updates may come by WhatsApp or email until then.</span></div>
+    <div class="perm-actions">
+      <a href="tel:+${gh}">${icon("phone")}Call Us</a>
+      <a href="sms:+${gh}">${icon("message")}SMS Us</a>
+      <a href="mailto:${LUXE_CONFIG.supportEmail}">${icon("mail")}Email Us</a>
+      <a href="${waLink(gh,"Hello LUXE & TECH, I need help with my account.")}" target="_blank" rel="noopener">${WA_ICON}WhatsApp</a>
+    </div>
+  </div>`;
+}
+
 /* Profile & Account Security */
 let profileTab="settings";
 window.openProfile=tab=>{
@@ -1476,16 +1715,17 @@ window.openProfile=tab=>{
   const p=state.profile||{}, u=state.user;
   const tabs=[["settings","shield","Security"],["addresses","pin","Addresses"],["orders","box","My Orders"],["liked","heart","Liked"]];
   const cleanRole={admin:"Owner / Admin",manager:"Manager",product_editor:"Product Editor",order_manager:"Order Manager",support:"Support",seller:"Seller",customer:"Customer"}[myRole()]||"Customer";
-  const avaUrl=p.avatarUrl||u.photoURL||"", avaEmoji=p.avatarEmoji||"";
+  const _ca=currentAvatar(); const avaUrl=_ca.url, avaEmoji=_ca.emoji;
   const avaInner=avaUrl?`<img src="${esc(avaUrl)}" alt="">`:esc(avaEmoji||(p.displayName||u.email||"U").trim()[0].toUpperCase());
   const verified=isVerifiedAccount(u);
   const cartQty=state.cart.reduce((a,i)=>a+(i.qty||1),0);
   const hero=`<div class="prof-hero"><div class="prof-cover">
-      <div class="prof-ava-wrap"><span class="prof-ava">${avaInner}</span>${verified?`<span class="prof-tick" title="Verified account">${icon("check")}</span>`:""}</div>
+      <div class="prof-ava-wrap"><button type="button" class="prof-ava-btn" onclick="openAvatarPicker()" aria-label="Change profile picture - choose an anime picture, upload, or take a photo" title="Change profile picture"><span class="prof-ava">${avaInner}</span><span class="prof-ava-edit">${icon("camera")}</span></button>${verified?`<span class="prof-tick" title="Verified account">${icon("check")}</span>`:""}</div>
       <div class="prof-id"><h3>${esc(p.displayName||"Customer")}</h3>
         <div class="prof-pills"><span class="prof-role">${icon("gem")}${cleanRole}</span>${verified?`<span class="prof-verified">${icon("shield")}Verified</span>`:`<span class="prof-verified prof-unverified">${icon("shield")}Unverified</span>`}</div>
-        <p class="prof-line">${MAIL_ICON}<span>${esc(u.email||"Phone account")}</span></p>
-        <p class="prof-line">${icon("phone")}<span>${esc(u.phoneNumber||p.contactPhone||"No phone saved")}</span></p>
+        ${u.email?`<a class="prof-line" href="mailto:${esc(u.email)}">${MAIL_ICON}<span>${esc(u.email)}</span></a>`:`<p class="prof-line">${MAIL_ICON}<span>Phone account</span></p>`}
+        ${(u.phoneNumber||p.contactPhone)?`<a class="prof-line" href="tel:${esc(String(u.phoneNumber||p.contactPhone).replace(/[^+0-9]/g,""))}">${icon("phone")}<span>${esc(u.phoneNumber||p.contactPhone)}</span></a>`:`<p class="prof-line">${icon("phone")}<span>No phone saved</span></p>`}
+        <button type="button" class="prof-change-photo" onclick="openAvatarPicker()">${icon("camera")}Change profile picture</button>
       </div></div>
     <div class="prof-actions"><button class="prof-btn dash" onclick="openDashboard()">${icon("bolt")}${dashboardTitle()}</button><button class="prof-btn out" onclick="doSignOut()">Sign Out</button></div>
     <div class="prof-stats">
@@ -1503,13 +1743,13 @@ window.openProfile=tab=>{
       <div class="verify-row"><span class="v-ic">${icon("smartphone")}</span><div class="v-main"><b>${esc(u.phoneNumber||p.contactPhone||"No mobile yet")}</b><small>Mobile SMS OTP</small></div>${u.phoneNumber?`<span class="v-status ok">${icon("check")}Verified</span>`:`<span class="v-status wait">Not verified yet</span>`}</div>
         ${u.email&&!u.emailVerified?`<div class="row-actions"><button class="btn small primary" onclick="resendVerifyEmail()">Resend Email Link</button><button class="btn small" onclick="refreshVerify()">I've Verified — Refresh</button></div>`:""}
         ${!u.phoneNumber?`<form id="verifyPhoneForm" class="form-grid mt">
-          <div class="field full"><label>Verify mobile number with SMS OTP</label><div class="phone-combo">${countrySelectHtml("vPhoneDial","+233")}<input id="vPhoneLocal" type="tel" placeholder="504223156"></div></div>
+          <div class="field full"><label>Verify mobile number with SMS OTP</label><div class="phone-combo">${countrySelectHtml("vPhoneDial","+233")}<input id="vPhoneLocal" type="tel" placeholder="500000000"></div></div>
           <div class="full" id="verifyRecaptchaBox"></div>
           <div class="full"><button class="btn small gold" type="submit">${icon("smartphone")}Send SMS OTP</button></div>
         </form>
         <form id="verifyPhoneOtpForm" class="form-grid hide mt">${field("6-digit OTP",`<input id="vPhoneOtp" inputmode="numeric" maxlength="6" placeholder="123456">`,true)}<div class="full"><button class="btn small primary" type="submit">Confirm OTP</button></div></form>
         <div class="verify-note">${icon("shield")}<span>Email verification alone is enough to shop and sell. SMS OTP needs billing enabled on Firebase, so if sending fails, you can safely continue with your verified email.</span></div>`:""}
-      </div>`;
+      </div>`+contactPermsHtml();
   } else if(profileTab==="addresses"){
     const addrs=p.addresses||[];
     body=addrs.map(a=>`<div class="address-card"><b>${esc(a.label||"Home")}</b><p class="muted">${esc(a.fullName)} · ${esc(a.phone)}<br>${esc([a.street,a.town,a.country].filter(Boolean).join(", "))}</p></div>`).join("")||`<div class="empty"><h3>No saved addresses</h3></div>`;
@@ -1547,7 +1787,7 @@ window.openCheckout=()=>{
     <div class="totals mb">${Object.entries(totals).map(([c,t])=>`<div class="row"><span>Total (${c}) incl. delivery</span><b>${money(t.total,c)}</b></div>`).join("")}</div>
     <form id="checkoutForm" class="form-grid">
       ${field("Full name *",`<input id="coName" required value="${esc(state.profile?.displayName||"")}">`)}
-      <div class="field"><label>Phone / WhatsApp *</label><div class="phone-combo">${countrySelectHtml("coDial","+233")}<input id="coPhoneLocal" type="tel" required placeholder="504223156"></div></div>
+      <div class="field"><label>Phone / WhatsApp *</label><div class="phone-combo">${countrySelectHtml("coDial","+233")}<input id="coPhoneLocal" type="tel" required placeholder="500000000"></div></div>
       ${field("Email (for order receipt & alerts) *",`<input id="coEmail" type="email" required value="${esc(state.user?.email||"")}">`,true)}
       ${field("Country *",`<input id="coCountry" required value="Ghana">`)}
       ${field("Town / City *",`<input id="coTown" required placeholder="Wa / Jirapa / Lawra / Tumu">`)}
@@ -1664,7 +1904,7 @@ window.openShopApply=()=>{
     ${field("Business type *",`<select id="saType"><option value="shop">Shop / Store</option><option value="restaurant">Restaurant</option><option value="hotel">Hotel</option></select>`)}
     ${field("Business name *",`<input id="saName" required>`)}
     ${field("Owner name *",`<input id="saOwner" required>`)}
-    <div class="field"><label>Phone / WhatsApp *</label><div class="phone-combo">${countrySelectHtml("saDial","+233")}<input id="saPhoneLocal" required placeholder="504223156"></div></div>
+    <div class="field"><label>Phone / WhatsApp *</label><div class="phone-combo">${countrySelectHtml("saDial","+233")}<input id="saPhoneLocal" required placeholder="500000000"></div></div>
     ${field("Town *",`<input id="saTown" required value="Wa">`)}
     ${field("Country *",`<input id="saCountry" required value="Ghana">`)}
     ${field("Description *",`<textarea id="saDesc" rows="3" required></textarea>`,true)}
