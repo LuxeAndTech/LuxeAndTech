@@ -1222,12 +1222,52 @@ window.cartQty=(idx,d)=>{const i=state.cart[idx];if(!i)return;i.qty+=d;if(i.qty<
 window.cartRemove=idx=>{state.cart.splice(idx,1);saveCart();renderCart();};
 
 /* Auth + Country Code Phone Picker + OTP Verification */
-let phoneConfirmation=null, phoneVerifier=null, verifyPhoneConfirmation=null, verifyPhoneVerifier=null, changePhoneVerificationId=null, changePhoneVerifier=null;
-function resetVerifier(v){try{v?.clear();}catch(_){}return null;}
-async function getVerifier(boxId, existing){
-  if(existing) return existing;
+let phoneConfirmation=null, verifyPhoneConfirmation=null;
+/* reCAPTCHA lifecycle: a verifier can only render ONCE into its element.
+   Reusing one (retry / resend / modal re-render) throws
+   "reCAPTCHA has already been rendered in this element".
+   So every OTP attempt gets a FRESH verifier in a FRESH child element,
+   and the previous verifier for that box is cleared first. */
+const _verifiers={}; let _verifierSeq=0; const _otpBusy={};
+function clearVerifier(boxId){
+  const v=_verifiers[boxId]; delete _verifiers[boxId];
+  try{v?.clear();}catch(_){}
   const box=$(boxId); if(box) box.innerHTML="";
-  return new RecaptchaVerifier(auth, boxId, {size:"invisible"});
+}
+function makeVerifier(boxId){
+  clearVerifier(boxId);
+  const box=$(boxId);
+  if(!box) throw new Error("Security check area missing. Close this window and try again.");
+  const el=document.createElement("div");
+  el.id=boxId+"-rc"+(++_verifierSeq);
+  box.appendChild(el);
+  const v=new RecaptchaVerifier(auth, el, {
+    size:"invisible",
+    callback:()=>{},
+    "expired-callback":()=>{ if(_verifiers[boxId]===v) clearVerifier(boxId); },
+    "error-callback":()=>{ if(_verifiers[boxId]===v) clearVerifier(boxId); }
+  });
+  _verifiers[boxId]=v;
+  return v;
+}
+async function sendOtpWithFreshVerifier(boxId, sendFn){
+  if(_otpBusy[boxId]) throw Object.assign(new Error("OTP already sending"),{code:"auth/otp-busy"});
+  _otpBusy[boxId]=true;
+  try{
+    const verifier=makeVerifier(boxId);
+    const result=await sendFn(verifier);
+    clearVerifier(boxId); /* consumed: next resend/retry must render fresh */
+    return result;
+  }catch(err){
+    clearVerifier(boxId);
+    /* one automatic retry if a stale render slipped through */
+    if(String(err?.message||err).includes("already been rendered")){
+      const verifier=makeVerifier(boxId);
+      try{ const r=await sendFn(verifier); clearVerifier(boxId); return r; }
+      catch(e2){ clearVerifier(boxId); throw e2; }
+    }
+    throw err;
+  }finally{ _otpBusy[boxId]=false; }
 }
 const isVerifiedAccount = (u=state.user) => !!(u && (u.emailVerified || u.phoneNumber));
 function requireVerified(action="continue"){
@@ -1322,16 +1362,15 @@ window.sendPhoneOtp=async e=>{
   if(e) e.preventDefault();
   const phone=combinePhone("phoneDial","phoneLocal");
   if(!validE164(phone)){toast("Select your country and enter a valid phone number (e.g. 504223156).");return;}
+  if(_otpBusy["recaptchaBox"])return;
   const btn=$("sendOtpBtn"); if(btn){btn.disabled=true;btn.textContent="Sending OTP...";}
   try{
-    phoneVerifier=await getVerifier("recaptchaBox",phoneVerifier);
-    phoneConfirmation=await signInWithPhoneNumber(auth,phone,phoneVerifier);
+    phoneConfirmation=await sendOtpWithFreshVerifier("recaptchaBox",v=>signInWithPhoneNumber(auth,phone,v));
     $("otpForm").classList.remove("hide");
     toast("OTP sent to "+phone);
     $("otpCode")?.focus();
   }catch(err){
     console.error(err); toast(friendlyError(err));
-    phoneVerifier=resetVerifier(phoneVerifier);
   }finally{if(btn){btn.disabled=false;btn.textContent="Send 6-Digit OTP";}}
 };
 async function verifyPhoneOtp(e){
@@ -1356,6 +1395,16 @@ function friendlyError(e){
   if(m.includes("invalid-verification-code"))return "Wrong OTP code. Double-check the SMS and try again.";
   if(m.includes("code-expired"))return "OTP expired. Click Resend OTP.";
   if(m.includes("too-many-requests"))return "Too many attempts. Wait a minute and try again.";
+  if(m.includes("otp-busy"))return "OTP is already sending — please wait a moment.";
+  if(m.includes("already been rendered")||m.includes("captcha-check-failed")||m.includes("recaptcha"))return "Security check refreshed. Please tap Send OTP again.";
+  if(m.includes("operation-not-allowed"))return "Phone sign-in is not enabled yet, or this country is not allowed in Firebase SMS region settings. The admin must enable Phone Authentication and allow the country.";
+  if(m.includes("quota-exceeded")||m.includes("sms-quota"))return "SMS limit reached for now. Try again later, or verify by email instead.";
+  if(m.includes("billing-not-enabled")||m.includes("billing"))return "SMS sending needs billing enabled on the Firebase project. Please verify by email for now.";
+  if(m.includes("credential-already-in-use")||m.includes("account-exists"))return "That phone number is already linked to another account.";
+  if(m.includes("provider-already-linked"))return "A phone number is already linked to this account.";
+  if(m.includes("requires-recent-login"))return "For security, sign out and sign in again, then retry.";
+  if(m.includes("invalid-app-credential")||m.includes("missing-client-identifier")||m.includes("app-not-authorized"))return "SMS verification is not authorised for this website domain yet. The admin must add this domain in Firebase Authentication settings.";
+  if(m.includes("network-request-failed"))return "Network problem. Check your connection and try again.";
   if(m.includes("unauthorized-domain"))return "Authorize this domain in Firebase Authentication settings.";
   if(m.includes("permission-denied"))return "Permission denied by security rules.";
   return "Error: "+(e?.message||"Please try again.");
@@ -1397,8 +1446,11 @@ window.openProfile=tab=>{
     $("verifyPhoneForm").onsubmit=async e=>{
       e.preventDefault(); const ph=combinePhone("vPhoneDial","vPhoneLocal");
       if(!validE164(ph)){toast("Invalid phone number.");return;}
-      try{verifyPhoneVerifier=await getVerifier("verifyRecaptchaBox",verifyPhoneVerifier);verifyPhoneConfirmation=await linkWithPhoneNumber(state.user,ph,verifyPhoneVerifier);$("verifyPhoneOtpForm").classList.remove("hide");toast("OTP sent to "+ph);}
-      catch(err){toast(friendlyError(err));verifyPhoneVerifier=resetVerifier(verifyPhoneVerifier);}
+      if(_otpBusy["verifyRecaptchaBox"])return;
+      const sbtn=e.target.querySelector("button[type=submit]"); if(sbtn){sbtn.disabled=true;sbtn.textContent="Sending OTP...";}
+      try{verifyPhoneConfirmation=await sendOtpWithFreshVerifier("verifyRecaptchaBox",v=>linkWithPhoneNumber(state.user,ph,v));$("verifyPhoneOtpForm").classList.remove("hide");toast("OTP sent to "+ph);$("vPhoneOtp")?.focus();}
+      catch(err){console.error(err);toast(friendlyError(err));}
+      finally{if(sbtn&&document.body.contains(sbtn)){sbtn.disabled=false;sbtn.textContent="Send SMS OTP";}}
     };
     $("verifyPhoneOtpForm").onsubmit=async e=>{
       e.preventDefault(); try{await verifyPhoneConfirmation.confirm(val("vPhoneOtp"));await reload(state.user);toast("Mobile verified! ✅");openProfile("settings");}catch(err){toast(friendlyError(err));}
