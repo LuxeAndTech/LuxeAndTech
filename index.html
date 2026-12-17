@@ -406,6 +406,32 @@ footer button .ic{color:var(--gold2)}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
   .marquee-track{animation:none}.hero-slide img{animation:none}.reveal{opacity:1;transform:none}
 }
+
+/* Shop Phones by Brand strip (replaces the old filter panel) */
+.brand-strip{margin:2px 0 16px}
+.brand-strip-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 9px}
+.brand-strip-head h3{margin:0;font-size:17px;font-weight:900;letter-spacing:.01em}
+.brand-strip-head h3 .gold{color:var(--gold2)}
+.brand-strip-head span{font-size:11.5px;color:#94a3b8;white-space:nowrap}
+.brand-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.brand-row::-webkit-scrollbar{display:none}
+.brand-card{flex:0 0 84px;width:84px;scroll-snap-align:start;border:1.5px solid rgba(255,255,255,.14);border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));color:#fff;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;font-family:inherit}
+.brand-card:hover{transform:translateY(-3px);border-color:rgba(242,201,76,.65)}
+.brand-card.active{border-color:var(--gold2);box-shadow:0 0 0 2px rgba(242,201,76,.55),0 12px 26px rgba(0,0,0,.45);background:linear-gradient(160deg,rgba(242,201,76,.22),rgba(255,255,255,.05))}
+.brand-logo{width:64px;height:44px;border-radius:13px;display:grid;place-items:center;overflow:hidden;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px rgba(0,0,0,.35)}
+.brand-logo svg{width:30px;height:30px;display:block}
+.brand-word{font-weight:900;line-height:1;text-align:center;white-space:nowrap}
+.brand-name{font-size:11px;font-weight:800;line-height:1.1;text-align:center;color:#e2e8f0}
+.brand-card.active .brand-name{color:var(--gold2)}
+.brand-count{font-size:9.5px;color:#94a3b8;line-height:1}
+.brand-card.all-brands .brand-logo{background:linear-gradient(135deg,var(--gold),#b45309);color:#171106}
+@media(max-width:820px){
+  #shopSection .section-head{margin-bottom:8px}
+  #shopSection .section-head h2{font-size:22px;margin:0}
+  #catalogSub{font-size:12.5px;margin:2px 0 0}
+  .brand-card{flex-basis:84px;width:84px}
+  .brand-strip-head h3{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -522,17 +548,32 @@ footer button .ic{color:var(--gold2)}
 
   <section class="block" id="shopSection"><div class="wrap">
     <div class="section-head"><div><h2 id="catalogTitle">All Products</h2><p id="catalogSub">New products are added by the admin and approved sellers.</p></div></div>
-    <form class="toolbar" id="filterForm">
-      <div class="field"><label for="fCategory">Category</label><select id="fCategory"></select></div>
-      <div class="field"><label for="fCurrency">Currency</label><select id="fCurrency"><option value="all">GHS &amp; USD</option><option value="GHS">GHS ₵</option><option value="USD">USD $</option></select></div>
-      <div class="field"><label for="fOrigin">Origin</label><select id="fOrigin"><option value="all">Ghana &amp; outside Ghana</option><option value="ghana">In Ghana</option><option value="outside">Outside Ghana</option></select></div>
-      <div class="field"><label for="fCondition">Condition</label><select id="fCondition"><option value="all">All conditions</option><option value="new">New</option><option value="renewed">Renewed</option><option value="refurbished">Refurbished</option><option value="used">Used</option></select></div>
-      <div class="field"><label for="fMin">Min price</label><input id="fMin" type="number" min="0" step="any" placeholder="0"></div>
-      <div class="field"><label for="fMax">Max price</label><input id="fMax" type="number" min="0" step="any" placeholder="Any"></div>
-      <div class="field"><label for="fBrandModel">Brand / model</label><input id="fBrandModel" type="search" placeholder="e.g. Samsung, iPhone"></div>
-      <div class="field"><label for="fYear">Production year</label><select id="fYear"><option value="all">All years</option></select></div>
-      <div class="field"><label for="fSort">Sort</label><select id="fSort"><option value="featured">Featured</option><option value="newest">Newest added</option><option value="year-desc">Newest year</option><option value="discount-desc">Biggest discount</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></div>
-    </form>
+    <div class="brand-strip" aria-label="Shop phones by brand">
+      <div class="brand-strip-head"><h3>Shop Phones by <span class="gold">Brand</span></h3><span>Swipe for more →</span></div>
+      <div class="brand-row" id="brandRow">
+        <button type="button" class="brand-card all-brands active" data-brand="" onclick="setBrand('')" aria-label="Show all brands"><span class="brand-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="brand-name">All brands</span><span class="brand-count" data-brand-count=""></span></button>
+        <button type="button" class="brand-card" data-brand="Apple" onclick="setBrand('Apple')" aria-label="Shop Apple phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(150deg,#3a3a3c,#000)"><svg viewBox="0 0 384 512" fill="#fff" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg></span></span><span class="brand-name">Apple</span><span class="brand-count" data-brand-count="Apple"></span></button>
+        <button type="button" class="brand-card" data-brand="Samsung" onclick="setBrand('Samsung')" aria-label="Shop Samsung phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:#fff"><span style="background:#1428a0;color:#fff;border-radius:50%;padding:7px 8px;font-size:8.5px;font-weight:900;letter-spacing:.14em">SAMSUNG</span></span></span><span class="brand-name">Samsung</span><span class="brand-count" data-brand-count="Samsung"></span></button>
+        <button type="button" class="brand-card" data-brand="Huawei" onclick="setBrand('Huawei')" aria-label="Shop Huawei phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:#fff"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="13" rx="4.6" ry="10.5" fill="#e60012" transform="rotate(-52 24 30)"/><ellipse cx="24" cy="13" rx="4.6" ry="10.5" fill="#e60012" transform="rotate(-35 24 30)"/><ellipse cx="24" cy="13" rx="4.6" ry="10.5" fill="#e60012" transform="rotate(-17 24 30)"/><ellipse cx="24" cy="13" rx="4.6" ry="10.5" fill="#e60012" transform="rotate(0 24 30)"/><ellipse cx="24" cy="13" rx="4.6" ry="10.5" fill="#e60012" transform="rotate(17 24 30)"/><ellipse cx="24" cy="13" rx="4.6" ry="10.5" fill="#e60012" transform="rotate(35 24 30)"/><ellipse cx="24" cy="13" rx="4.6" ry="10.5" fill="#e60012" transform="rotate(52 24 30)"/></svg></span></span><span class="brand-name">Huawei</span><span class="brand-count" data-brand-count="Huawei"></span></button>
+        <button type="button" class="brand-card" data-brand="Motorola" onclick="setBrand('Motorola')" aria-label="Shop Motorola phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(150deg,#0073e6,#003a75)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff"/><path d="M10 36V13l7 11 7-11 7 11 7-11v23h-6.5V22.5L24 33l-7.5-10.5V36Z" fill="#005eb8" transform="translate(0,-1) scale(.96) translate(1,1)"/></svg></span></span><span class="brand-name">Motorola</span><span class="brand-count" data-brand-count="Motorola"></span></button>
+        <button type="button" class="brand-card" data-brand="Xiaomi" onclick="setBrand('Xiaomi')" aria-label="Shop Xiaomi phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:#ff6900;color:#fff;font-size:19px;font-weight:900;letter-spacing:-.04em">MI</span></span><span class="brand-name">Xiaomi</span><span class="brand-count" data-brand-count="Xiaomi"></span></button>
+        <button type="button" class="brand-card" data-brand="Tecno" onclick="setBrand('Tecno')" aria-label="Shop Tecno phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(140deg,#0057ff,#00b4ff)"><span class="brand-word" style="color:#fff;font-size:12px;letter-spacing:.1em">TECNO</span></span></span><span class="brand-name">Tecno</span><span class="brand-count" data-brand-count="Tecno"></span></button>
+        <button type="button" class="brand-card" data-brand="Infinix" onclick="setBrand('Infinix')" aria-label="Shop Infinix phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:#0a0a0a"><span class="brand-word" style="color:#9be815;font-size:10.5px;letter-spacing:.08em">INFINIX</span></span></span><span class="brand-name">Infinix</span><span class="brand-count" data-brand-count="Infinix"></span></button>
+        <button type="button" class="brand-card" data-brand="Itel" onclick="setBrand('Itel')" aria-label="Shop Itel phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:#e30613"><span class="brand-word" style="color:#fff;font-size:17px;letter-spacing:.02em">itel</span></span></span><span class="brand-name">Itel</span><span class="brand-count" data-brand-count="Itel"></span></button>
+        <button type="button" class="brand-card" data-brand="Oppo" onclick="setBrand('Oppo')" aria-label="Shop Oppo phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:#fff"><span class="brand-word" style="color:#046a38;font-size:16px;letter-spacing:.01em">oppo</span></span></span><span class="brand-name">Oppo</span><span class="brand-count" data-brand-count="Oppo"></span></button>
+        <button type="button" class="brand-card" data-brand="Vivo" onclick="setBrand('Vivo')" aria-label="Shop Vivo phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(140deg,#415fff,#7b2ff7)"><span class="brand-word" style="color:#fff;font-size:16px;font-style:italic">vivo</span></span></span><span class="brand-name">Vivo</span><span class="brand-count" data-brand-count="Vivo"></span></button>
+        <button type="button" class="brand-card" data-brand="Realme" onclick="setBrand('Realme')" aria-label="Shop Realme phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:#ffc915"><span class="brand-word" style="color:#111;font-size:12.5px">realme</span></span></span><span class="brand-name">Realme</span><span class="brand-count" data-brand-count="Realme"></span></button>
+        <button type="button" class="brand-card" data-brand="OnePlus" onclick="setBrand('OnePlus')" aria-label="Shop OnePlus phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:#eb0028;color:#fff;font-size:19px;font-weight:900">1+</span></span><span class="brand-name">OnePlus</span><span class="brand-count" data-brand-count="OnePlus"></span></button>
+        <button type="button" class="brand-card" data-brand="Google Pixel" onclick="setBrand('Google Pixel')" aria-label="Shop Google Pixel phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:#fff"><span style="font-size:15px;font-weight:900"><span style="color:#4285f4">G</span><span style="color:#5f6368;font-size:11px"> Pixel</span></span></span></span><span class="brand-name">Google Pixel</span><span class="brand-count" data-brand-count="Google Pixel"></span></button>
+        <button type="button" class="brand-card" data-brand="Nokia" onclick="setBrand('Nokia')" aria-label="Shop Nokia phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:#124191"><span class="brand-word" style="color:#fff;font-size:12px;letter-spacing:.16em">NOKIA</span></span></span><span class="brand-name">Nokia</span><span class="brand-count" data-brand-count="Nokia"></span></button>
+        <button type="button" class="brand-card" data-brand="Sony" onclick="setBrand('Sony')" aria-label="Shop Sony phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:#000"><span class="brand-word" style="color:#fff;font-size:13px;letter-spacing:.3em;font-family:Georgia,serif">SONY</span></span></span><span class="brand-name">Sony</span><span class="brand-count" data-brand-count="Sony"></span></button>
+        <button type="button" class="brand-card" data-brand="LG" onclick="setBrand('LG')" aria-label="Shop LG phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:#fff"><span style="display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#a50034;color:#fff;font-size:14px;font-weight:900">LG</span></span></span><span class="brand-name">LG</span><span class="brand-count" data-brand-count="LG"></span></button>
+        <button type="button" class="brand-card" data-brand="Honor" onclick="setBrand('Honor')" aria-label="Shop Honor phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(140deg,#1b1b2f,#3b2d8f)"><span class="brand-word" style="color:#fff;font-size:11.5px;letter-spacing:.18em">HONOR</span></span></span><span class="brand-name">Honor</span><span class="brand-count" data-brand-count="Honor"></span></button>
+        <button type="button" class="brand-card" data-brand="Nothing" onclick="setBrand('Nothing')" aria-label="Shop Nothing phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:#111"><span class="brand-word" style="color:#fff;font-size:9.5px;letter-spacing:.22em;font-family:'Courier New',monospace">NOTHING</span></span></span><span class="brand-name">Nothing</span><span class="brand-count" data-brand-count="Nothing"></span></button>
+        <button type="button" class="brand-card" data-brand="Asus" onclick="setBrand('Asus')" aria-label="Shop Asus phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:#00539b"><span class="brand-word" style="color:#fff;font-size:13px;letter-spacing:.14em;font-style:italic">ASUS</span></span></span><span class="brand-name">Asus</span><span class="brand-count" data-brand-count="Asus"></span></button>
+        <button type="button" class="brand-card" data-brand="ZTE" onclick="setBrand('ZTE')" aria-label="Shop ZTE phones"><span class="brand-logo"><span style="display:grid;place-items:center;width:100%;height:100%;background:#fff"><span class="brand-word" style="color:#005bac;font-size:16px;letter-spacing:.1em">ZTE</span></span></span><span class="brand-name">ZTE</span><span class="brand-count" data-brand-count="ZTE"></span></button>
+      </div>
+    </div>
     <div id="productArea"><div class="skel-grid"><div class="skel"><div class="sk-img"></div><div class="sk-line"></div><div class="sk-line short"></div></div><div class="skel"><div class="sk-img"></div><div class="sk-line"></div><div class="sk-line short"></div></div><div class="skel"><div class="sk-img"></div><div class="sk-line"></div><div class="sk-line short"></div></div></div></div>
   </div></section>
 
@@ -742,7 +783,7 @@ const state = {
   user:null, profile:null, products:[], shops:[],
   cart: JSON.parse(localStorage.getItem("luxe_cart")||"[]"),
   wishlist: JSON.parse(localStorage.getItem("luxe_wishlist")||"[]"),
-  activeShopId:null, loading:true
+  activeShopId:null, activeCategory:"all", activeBrand:"", loading:true
 };
 
 /* 48-hour cancellation window helpers */
@@ -958,16 +999,13 @@ const specTableHtml=entries=>entries.length?`<table class="spec-table"><tbody>${
 
 /* Categories & Catalog */
 function renderCategories(){
-  const curCat=$("fCategory")?.value||"all", curYear=$("fYear")?.value||"all";
-  $("catNav").innerHTML=`<button class="cat-pill active" data-cat="all" onclick="setCategory('all')">All</button>`+CATEGORIES.map(c=>`<button class="cat-pill" data-cat="${c.id}" onclick="setCategory('${c.id}')">${catIconSvg(c.id)} ${esc(c.label)}</button>`).join("");
+  const curCat=state.activeCategory||"all";
+  $("catNav").innerHTML=`<button class="cat-pill ${curCat==="all"?"active":""}" data-cat="all" onclick="setCategory('all')">All</button>`+CATEGORIES.map(c=>`<button class="cat-pill ${curCat===c.id?"active":""}" data-cat="${c.id}" onclick="setCategory('${c.id}')">${catIconSvg(c.id)} ${esc(c.label)}</button>`).join("");
   $("catGrid").innerHTML=CATEGORIES.map(c=>`<button class="cat-card" onclick="setCategory('${c.id}',true)"><span class="cat-orb">${catIconSvg(c.id)}</span><b>${esc(c.label)}</b><span>${state.products.filter(p=>p.category===c.id).length} item(s)</span></button>`).join("");
-  $("fCategory").innerHTML=`<option value="all">All categories</option>`+CATEGORIES.map(c=>`<option value="${c.id}">${esc(c.label)}</option>`).join("");
-  $("fCategory").value=[...$("fCategory").options].some(o=>o.value===curCat)?curCat:"all";
-  $("searchCategory").innerHTML=`<option value="all">All</option>`+CATEGORIES.map(c=>`<option value="${c.id}">${esc(c.label)}</option>`).join("");
-  $("searchCategory").value=$("fCategory").value;
-  const years=[...new Set(state.products.map(p=>Number(p.yearOfProduction)).filter(y=>y>=1900))].sort((a,b)=>b-a);
-  $("fYear").innerHTML=`<option value="all">All years</option>`+years.map(y=>`<option value="${y}">${y}</option>`).join("");
-  $("fYear").value=years.includes(Number(curYear))?curYear:"all";
+  if($("searchCategory")){
+    $("searchCategory").innerHTML=`<option value="all">All</option>`+CATEGORIES.map(c=>`<option value="${c.id}">${esc(c.label)}</option>`).join("");
+    $("searchCategory").value=[...$("searchCategory").options].some(o=>o.value===curCat)?curCat:"all";
+  }
   $("footCats").innerHTML=CATEGORIES.slice(0,8).map(c=>`<li><button onclick="setCategory('${c.id}',true)">${esc(c.label)}</button></li>`).join("");
   $("footContact").innerHTML=`
     <a class="contact-row" href="mailto:${LUXE_CONFIG.supportEmail}"><span class="contact-ic">${MAIL_ICON}</span><span>${LUXE_CONFIG.supportEmail}</span></a>
@@ -977,15 +1015,49 @@ function renderCategories(){
     <span class="contact-row"><span class="contact-ic">${icon("clock")}</span><span>Support via WhatsApp &amp; email</span></span>`;
   $("footWhats").innerHTML=`<a class="btn small" target="_blank" rel="noopener" href="${waLink(LUXE_CONFIG.whatsappGhana,"Hello LUXE & TECH")}">${WA_ICON} Ghana WhatsApp</a><a class="btn small" target="_blank" rel="noopener" href="${waLink(LUXE_CONFIG.whatsappInternational,"Hello LUXE & TECH")}">${WA_ICON} Intl WhatsApp</a>`;
   $("year").textContent=new Date().getFullYear();
+  updateBrandStrip();
 }
 window.setCategory=(id,scroll=false)=>{
-  $("fCategory").value=id; if($("searchCategory"))$("searchCategory").value=id;
+  state.activeCategory=id;
+  if($("searchCategory"))$("searchCategory").value=id;
   document.querySelectorAll(".cat-pill").forEach(p=>p.classList.toggle("active",p.dataset.cat===id));
-  $("catalogTitle").textContent=id==="all"?"All Products":catLabel(id);
+  $("catalogTitle").textContent=state.activeBrand?`${state.activeBrand} Phones`:(id==="all"?"All Products":catLabel(id));
   state.activeShopId=null; renderProducts();
   if(scroll)$("shopSection").scrollIntoView({behavior:"smooth"});
 };
-window.goHome=()=>{setCategory("all");window.scrollTo({top:0,behavior:"smooth"});};
+window.goHome=()=>{state.activeBrand="";updateBrandStrip();setCategory("all");window.scrollTo({top:0,behavior:"smooth"});};
+
+/* Shop Phones by Brand */
+const BRAND_ALIASES={"Apple":["apple","iphone"],"Samsung":["samsung","galaxy"],"Huawei":["huawei"],"Motorola":["motorola","moto"],"Xiaomi":["xiaomi","redmi","poco"],"Tecno":["tecno"],"Infinix":["infinix"],"Itel":["itel"],"Oppo":["oppo"],"Vivo":["vivo"],"Realme":["realme"],"OnePlus":["oneplus","one plus"],"Google Pixel":["pixel","google"],"Nokia":["nokia"],"Sony":["sony","xperia"],"LG":["lg"],"Honor":["honor"],"Nothing":["nothing"],"Asus":["asus","rog phone","zenfone"],"ZTE":["zte","nubia"]};
+function productMatchesBrand(p,brand){
+  if(!brand)return true;
+  const hay=[p.brand,p.model,p.title].filter(Boolean).join(" ").toLowerCase();
+  const brandField=String(p.brand||"").trim().toLowerCase();
+  const keys=BRAND_ALIASES[brand]||[brand.toLowerCase()];
+  if(brandField)return keys.some(k=>brandField===k||brandField.includes(k));
+  return keys.some(k=>hay.includes(k));
+}
+function updateBrandStrip(){
+  document.querySelectorAll(".brand-card").forEach(c=>{
+    const b=c.dataset.brand||"";
+    c.classList.toggle("active",b===(state.activeBrand||""));
+    c.setAttribute("aria-pressed",b===(state.activeBrand||"")?"true":"false");
+  });
+  document.querySelectorAll("[data-brand-count]").forEach(el=>{
+    const b=el.dataset.brandCount||"";
+    const n=b?state.products.filter(p=>productMatchesBrand(p,b)).length:state.products.length;
+    el.textContent=state.loading?"":(n?`${n} item${n===1?"":"s"}`:"Coming soon");
+  });
+}
+window.setBrand=(brand)=>{
+  state.activeBrand=brand||"";
+  state.activeShopId=null;
+  if(state.activeBrand){state.activeCategory="all";if($("searchCategory"))$("searchCategory").value="all";document.querySelectorAll(".cat-pill").forEach(p=>p.classList.toggle("active",p.dataset.cat==="all"));}
+  $("catalogTitle").textContent=state.activeBrand?`${state.activeBrand} Phones`:"All Products";
+  $("catalogSub").textContent=state.activeBrand?`Showing ${state.activeBrand} phones from approved sellers.`:"New products are added by the admin and approved sellers.";
+  updateBrandStrip(); renderProducts();
+  $("shopSection").scrollIntoView({behavior:"smooth"});
+};
 
 async function loadCatalog(){
   state.loading=true; renderProducts(); renderShops();
@@ -1001,28 +1073,17 @@ async function loadCatalog(){
   state.loading=false; renderCategories(); renderProducts(); renderShops();
 }
 function filteredProducts(){
-  const q=$("searchInput").value.trim().toLowerCase(), bm=($("fBrandModel")?.value||"").trim().toLowerCase();
-  const year=$("fYear")?.value||"all", cat=$("fCategory").value, cur=$("fCurrency").value, origin=$("fOrigin").value, cond=$("fCondition").value;
-  const min=parseFloat($("fMin").value), max=parseFloat($("fMax").value), sort=$("fSort").value;
+  const q=($("searchInput")?.value||"").trim().toLowerCase();
+  const cat=state.activeCategory||"all", brand=state.activeBrand||"";
   let list=state.products.filter(p=>{
     if(state.activeShopId&&p.shopId!==state.activeShopId)return false;
     if(cat!=="all"&&p.category!==cat)return false;
-    if(cur!=="all"&&p.currency!==cur)return false;
-    if(origin!=="all"&&(p.originType||"ghana")!==origin)return false;
-    if(cond!=="all"&&p.condition!==cond)return false;
-    if(year!=="all"&&Number(p.yearOfProduction)!==Number(year))return false;
-    if(!isNaN(min)&&Number(p.price)<min)return false;
-    if(!isNaN(max)&&Number(p.price)>max)return false;
-    if(bm&&![p.brand,p.model,p.title].filter(Boolean).join(" ").toLowerCase().includes(bm))return false;
+    if(brand&&!productMatchesBrand(p,brand))return false;
     if(q&&!productSearchHay(p).includes(q))return false;
     return true;
   });
   const t=p=>p.createdAt?.seconds||0;
-  if(sort==="newest")list.sort((a,b)=>t(b)-t(a));
-  else if(sort==="year-desc")list.sort((a,b)=>(Number(b.yearOfProduction)||0)-(Number(a.yearOfProduction)||0));
-  else if(sort==="discount-desc")list.sort((a,b)=>discountPct(b)-discountPct(a));
-  else if(sort==="price-asc"||sort==="price-desc"){const dir=sort==="price-asc"?1:-1;list.sort((a,b)=>a.currency===b.currency?dir*(Number(a.price)-Number(b.price)):(a.currency==="GHS"?-1:1));}
-  else list.sort((a,b)=>(b.featured?1:0)-(a.featured?1:0)||t(b)-t(a));
+  list.sort((a,b)=>(b.featured?1:0)-(a.featured?1:0)||t(b)-t(a));
   return list;
 }
 function productCard(p){
@@ -1052,7 +1113,9 @@ function productCard(p){
       </div>
     </div></article>`;
 }
+
 function renderProducts(){
+  updateBrandStrip();
   const secs=[
     ["dealSection","dealArea",state.products.filter(p=>discountPct(p)>0).sort((a,b)=>discountPct(b)-discountPct(a)).slice(0,8)],
     ["featuredSection","featuredArea",state.products.filter(p=>p.featured).slice(0,8)],
@@ -1068,7 +1131,9 @@ function renderProducts(){
   if(state.loading){area.innerHTML=skeletonHtml(6);return;}
   const list=filteredProducts();
   area.innerHTML=list.length?`<div class="grid">${list.map(productCard).join("")}</div>`:
-    `<div class="empty"><div class="big">${icon("bag","lg")}</div><h3>No products found</h3><p>${state.products.length?"Try clearing a filter or search term.":"Approved shops are adding products soon."}</p></div>`;
+    (state.activeBrand
+      ? `<div class="empty"><div class="big">${icon("bag","lg")}</div><h3>No ${esc(state.activeBrand)} phones yet</h3><p>No approved ${esc(state.activeBrand)} phones are listed right now. Check back soon, or browse all brands.</p><p class="mt"><button class="btn gold" onclick="setBrand('')">Show all brands</button></p></div>`
+      : `<div class="empty"><div class="big">${icon("bag","lg")}</div><h3>No products found</h3><p>${state.products.length?"Try a different search or category.":"Approved shops are adding products soon."}</p></div>`);
 }
 function renderShops(){
   const el=$("shopGrid");
@@ -1078,7 +1143,7 @@ function renderShops(){
     <div class="shop-cover">${s.coverUrl?`<img src="${esc(s.coverUrl)}" alt="">`:icon(s.shopType==="restaurant"?"utensils":s.shopType==="hotel"?"bed":"shop","lg")}</div>
     <div class="shop-body"><span class="pill green">Approved ${esc(s.shopType||"shop")}</span><div style="margin-top:6px"><b>${esc(s.name)}</b></div><p>${esc(s.description||"")}</p><p class="detail-line">${icon("pin","sm")} ${esc([s.town,s.country].filter(Boolean).join(", "))}</p></div></button>`).join("")}</div>`;
 }
-window.openShop=id=>{const s=state.shops.find(x=>x.id===id);if(!s)return;state.activeShopId=id;$("catalogTitle").textContent=s.name;renderProducts();$("shopSection").scrollIntoView({behavior:"smooth"});};
+window.openShop=id=>{const s=state.shops.find(x=>x.id===id);if(!s)return;state.activeBrand="";updateBrandStrip();state.activeShopId=id;$("catalogTitle").textContent=s.name;renderProducts();$("shopSection").scrollIntoView({behavior:"smooth"});};
 
 function openModal(title,html,wide=false){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalBox").className="modal"+(wide?" wide":"");$("modalWrap").classList.add("open");}
 window.closeModal=()=>$("modalWrap").classList.remove("open");
@@ -1910,7 +1975,6 @@ window.chatAsk=async text=>{
 $("searchInput").addEventListener("input",e=>{if($("searchInputMobile"))$("searchInputMobile").value=e.target.value;renderProducts();});
 $("searchInputMobile")?.addEventListener("input",e=>{$("searchInput").value=e.target.value;renderProducts();});
 $("searchCategory")?.addEventListener("change",e=>setCategory(e.target.value,true));
-$("filterForm").addEventListener("input",()=>{renderProducts();});
 
 /* Lively hero carousel (images + optional hero.mp4 video) */
 let heroIndex=0, heroTimer=null;
